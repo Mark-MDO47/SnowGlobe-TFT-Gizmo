@@ -14,6 +14,7 @@ CircleCapture.py - capture a square portion of an image, displaying the
 #
 # | Control          | Function                |
 # | ---------------- | ----------------------- |
+# | F1               | Open help this window   |
 # | Mouse drag       | Move circle             |
 # | Mouse wheel      | Radius ±5 px            |
 # | Arrow            | Move 100 px             |
@@ -24,7 +25,7 @@ CircleCapture.py - capture a square portion of an image, displaying the
 # | -                | Radius -1 px            |
 # | Shift+-          | Radius -10 px           |
 # | M or m           | Center circle of max size |
-# | Ctrl+S           | Save PNG + metadata TXT |
+# | Ctrl+S           | Save PNG + BIN + TXT    |
 
 # LIBRARIES USED
 # --------------
@@ -77,20 +78,21 @@ CircleCapture.py - capture a square portion of an image, displaying the
 import os
 import sys
 import tkinter as tk
+from tkinter import ttk
 
 from PIL import Image, ImageTk
 from pillow_heif import register_heif_opener
 
 register_heif_opener()
 
-# 
-# ============================================================================ 
-# USER CONFIGURATION 
-# ============================================================================ 
-# 
-# All programmer-adjustable settings are collected here. 
-# 
-# Much future customization should require changing only these values. 
+#
+# ============================================================================
+# USER CONFIGURATION
+# ============================================================================
+#
+# All programmer-adjustable settings are collected here.
+#
+# Much future customization should require changing only these values.
 #
 # ============================================================================
 #
@@ -154,7 +156,7 @@ MOVE_FINE = 1
 #     SCREEN_WIDTH  * PREVIEW_SCREEN_WIDTH_FRACTION
 #     SCREEN_HEIGHT * PREVIEW_SCREEN_HEIGHT_FRACTION
 #
-PREVIEW_SCREEN_WIDTH_FRACTION = 0.90
+PREVIEW_SCREEN_WIDTH_FRACTION = 0.75
 PREVIEW_SCREEN_HEIGHT_FRACTION = 0.80
 
 #
@@ -202,6 +204,59 @@ WINDOW_VERTICAL_MARGIN = 60
 #
 OUTPUT_IMAGE_SUFFIX = "_circle.png"
 OUTPUT_TEXT_SUFFIX = "_circle.txt"
+OUTPUT_BIN_SUFFIX = "_circle.bin"
+
+
+#######################################################################
+# generate_565_bin(image_dir_name)
+#   reads image_fname (typically a *.png file) and outputs a binary file
+#        converted to RGB 565 format.
+#
+# Originally from d2103e84aa33da9f6924885ebc06d880af8deeff commit
+#     of https://github.com/adafruit/Uncanny_Eyes
+# Image converter for 'Uncanny Eyes' project.  Generates tables for
+# eyeData.h file.  Requires Python Imaging Library.  Expects six image
+# files: sclera, iris, upper and lower eyelid map (symmetrical), upper
+# and lower eyelid map (asymmetrical L/R) -- defaults will be used for
+# each if not specified.  Also generates polar coordinate map for iris
+# rendering (pass diameter -- must be an even value -- as 7th argument),
+# pupil is assumed round unless pupilMap.png image is present.
+# Output is to stdout; should be redirected to file for use.
+#
+# modified by github.com/Mark-MDO47/Uncanny_Eyes to just allow generation
+# from directory of image files to RGB 565 C-language tables for Arduinos that
+# can store the tables in program memory due to RAM limitations.
+#
+# also modified to do *.h files for above and *.bin files for efficient
+# loading of binary TFT images.
+#
+# Further modified by github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo to
+# make just the binary output file callable from within
+#   .../code_CircleCapture/CircleCapture.py
+#
+def generate_565_bin(image_fname, bin_fname):
+
+    IMAGE = Image.open(image_fname)
+    IMAGE = IMAGE.convert('RGB')
+    PIXELS = IMAGE.load()
+    # Convert 24-bit image to 16 bits 565:
+    ba = bytearray()
+    for y in range(IMAGE.size[1]):
+        for x in range(0,IMAGE.size[0]):
+            p = PIXELS[x, y] # Pixel data (tuple)
+            # Convert 24-bit RGB to 16-bit value w/ 5/6/5-bit packing
+            bits16 = (p[0] & 0b11111000) << 8 | \
+                (p[1] & 0b11111100) << 3      | \
+                (p[2] & 0b11111000) >> 3
+            ba.append((bits16 >> 8) & 0xff) # msbyte first == big-endian
+            ba.append(bits16 & 0xff)
+
+    # write the binary file in big-endian
+    fptr = open(bin_fname, "wb")
+    fptr.write(ba)
+    fptr.close()
+    # end generate_565_bin
+
 
 #
 # ============================================================================
@@ -226,7 +281,7 @@ class CircleSelector:
         self.cy = self.height // 2
 
         self.radius = min(self.width, self.height) // 2
-        
+
     def clamp_radius(self):
 
         max_radius = min(
@@ -284,8 +339,10 @@ class CircleSelector:
 
         png_file = base + OUTPUT_IMAGE_SUFFIX
         txt_file = base + OUTPUT_TEXT_SUFFIX
+        bin_file = base + OUTPUT_BIN_SUFFIX
 
         crop.save(png_file)
+        generate_565_bin(self.image_path, bin_file)
 
         with open(
             txt_file,
@@ -366,6 +423,9 @@ class App:
     def __init__(self, root, image_path):
 
         self.root = root
+
+        # Bind F1 globally across the main window
+        root.bind("<F1>", self.show_help)
 
         self.original_image = Image.open(
             image_path
@@ -503,20 +563,22 @@ class App:
             self.key_move
         )
 
-        root.bind(
+        """
+        the_bind_keys = ( # this didn't work for some reason'
             "<KeyPress-plus>",
-            self.radius_key
-        )
-
-        root.bind(
-            "<KeyPress-minus>",
-            self.radius_key
-        )
-
-        root.bind(
             "<KeyPress-equal>",
-            self.radius_key
+            "<KeyPress-KP_Add>",
+            "<KeyPress-minus>",
+            "<KeyPress-underscore>",
+            "<KeyPress-KP_Subtract>",
         )
+        for a_key in the_bind_keys:
+            root.bind(a_key, self.radius_key)
+        """
+        # Inside App.__init__
+        for ch in ("+", "=", "-", "_"):
+            root.bind_all(ch, self.radius_key)
+
 
         root.bind(
             "<Control-s>",
@@ -540,10 +602,89 @@ class App:
 
         self.redraw()
 
+        root.after(100, self.show_help)
+
+    def show_help(self, event=None):
+        # Prevent opening multiple help windows if F1 is pressed repeatedly
+        if hasattr(self.root, "help_window") and self.root.help_window.winfo_exists():
+            self.root.help_window.lift()
+            self.root.focus_force()
+            return
+
+        # Ensure main window dimensions and coordinates are up to date
+        self.root.update_idletasks()
+
+        help_w = 450
+        help_h = 300
+        gap = 16  # Accounts for Windows 10/11 window borders/shadows
+
+        root_x = self.root.winfo_x()
+        root_y = self.root.winfo_y()
+        root_w = self.root.winfo_width()
+        screen_w = self.root.winfo_screenwidth()
+
+        # 1. Try placing to the right of the main window
+        if root_x + root_w + gap + help_w <= screen_w:
+            help_x = root_x + root_w + gap
+        # 2. Otherwise, try placing to the left of the main window
+        elif root_x - gap - help_w >= 0:
+            help_x = root_x - gap - help_w
+        # 3. If the image is very wide, shift the main window left if both can fit
+        elif root_w + gap + help_w <= screen_w:
+            new_root_x = max(0, (screen_w - (root_w + gap + help_w)) // 2)
+            self.root.geometry(f"+{new_root_x}+{root_y}")
+            help_x = new_root_x + root_w + gap
+        # 4. Fallback: pin neatly to the right edge of the screen
+        else:
+            help_x = screen_w - help_w - gap
+
+        help_y = max(0, root_y)
+
+        # Create the popup window at the calculated position
+        help_win = tk.Toplevel(self.root)
+        help_win.title("Circuit Capture Help & Shortcuts")
+        help_win.geometry(f"{help_w}x{help_h}+{help_x}+{help_y}")
+        self.root.help_window = help_win
+        # Configure the two-column Treeview (show="headings" hides the default empty tree column)
+        columns = ("shortcut", "description")
+        tree = ttk.Treeview(help_win, columns=columns, show="headings")
+        # Define headings
+        tree.heading("shortcut", text="Key / Action")
+        tree.heading("description", text="Description")
+        # Define column widths and alignment
+        tree.column("shortcut", width=20, anchor="w")
+        tree.column("description", width=80, anchor="w")
+
+        # Data for the two-column list
+        help_items = [
+            ("F1", "Open this help window"),
+            ("Mouse drag", "Move circle"),
+            ("Mouse wheel", "Radius ±5 px"),
+            ("Arrow", "Move 100 px"),
+            ("Shift+Arrow", "Move 10 px"),
+            ("Ctrl+Shift+Arrow", "Move 1 px"),
+            ("+", "Radius +1 px"),
+            ("Shift++", "Radius +10 px"),
+            ("-", "Radius -1 px"),
+            ("Shift+-", "Radius -10 px"),
+            ("M or m", "Center circle of max size"),
+            ("Ctrl+S", "Save PNG + BIN + TXT"),
+        ]
+        for item in help_items:
+            tree.insert("", tk.END, values=item)
+
+        # Add a vertical scrollbar
+        scrollbar = ttk.Scrollbar(help_win, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scrollbar.set)
+        # Pack widgets into the popup
+        scrollbar.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True, padx=(10, 0), pady=10)
+
+        # Keep keyboard focus on the main image window
+        self.root.focus_force()
+
     def redraw(self):
-
         s = self.selector
-
         left, top, right, bottom = (
             s.get_square()
         )
@@ -706,13 +847,10 @@ class App:
             else KEYBOARD_RADIUS_STEP
         )
 
-        if event.keysym in (
-            "plus",
-            "equal"
-        ):
+        if event.char in ("+", "=") or event.keysym in ("plus", "equal", "KP_Add"):
             self.selector.radius += step
 
-        elif event.keysym == "minus":
+        elif event.char in ("-", "_") or event.keysym in ("minus", "underscore", "KP_Subtract"):
             self.selector.radius -= step
 
         self.selector.clamp_radius()
