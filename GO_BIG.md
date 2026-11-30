@@ -92,10 +92,13 @@ Here is a list of the software, both used in the 2.1 and 2.8 ornaments and used 
 **CircleCapture.py** is a utility to capture a square portion of an image, displaying the inscribed circle as if on a round display ornament, allow movement
 and resize of the circle, and on command save the contents of the square, resized to 480x480 *.png
 - Inputs: JPG / PNG / BMP / HEIC / HEIF
-- Outputs: 480x480 file in same directory as input named <original>_circle.png *.txt with metadata named <original>_circle.txt
+- Outputs:
+  - 480x480 file in same directory as input named <original>_circle.png
+  - 480x480 TFT binary formatted file named  <original>_circle.bin
+  - metadata text file named <original>_circle.txt
 - Preview automatically scaled to fit screen with full-resolution coordinate system
 
-The output of **CircleCapture.py** can be chained into **mdo_tablegen.py** to produce a *.bin for the 2.1 inch and 2.8 inch displays.
+The *.bin output of **CircleCapture.py** can be used for the 2.1 inch and 2.8 inch displays.
 
 I used ChatGPT using GPT 5.5 to generate **CircleCapture.py**. So far I have made only modest changes by hand.
 
@@ -107,6 +110,7 @@ I used ChatGPT using GPT 5.5 to generate **CircleCapture.py**. So far I have mad
 | Ctrl+Shift+Arrow | Move 1 px               | Shift+-          | Radius -10 px           |
 | M or m           | Center circle, max size | -                | Radius -1 px            |
 | Ctrl+S           | Save PNG + metadata TXT | window click-X   | exit                    |
+| F1               | Open help this window   |                  |                         |
 
 ### Install Requirements
 [Top](#go-big "Top")<br>
@@ -122,6 +126,9 @@ Here is an image of **CircleCapture.py** in action<br>
 
 ## Software Starting Point - qualia_paint.py and tablegen.py
 [Top](#go-big "Top")<br>
+
+**UPDATE - NO LONGER NEEDED FOR the 2.1 inch and 2.8 inch displays - see CircleCapture.py **
+
 The origin for **mdo_tablegen.py** (second stage of image processing after **CircleCapture.py**) is an Adafruit example called **tablegen.py**.<br>
 The origin for **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py** (the code running in the 2.1 inch and 2.8 inch ornaments) is an Adafruit example call **qualia_paint.py**.
 
