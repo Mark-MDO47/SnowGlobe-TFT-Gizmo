@@ -208,7 +208,7 @@ OUTPUT_BIN_SUFFIX = "_circle.bin"
 
 
 #######################################################################
-# generate_565_bin(image_dir_name)
+# generate_565_bin(image_fname, bin_fname)
 #   reads image_fname (typically a *.png file) and outputs a binary file
 #        converted to RGB 565 format.
 #
@@ -342,7 +342,7 @@ class CircleSelector:
         bin_file = base + OUTPUT_BIN_SUFFIX
 
         crop.save(png_file)
-        generate_565_bin(self.image_path, bin_file)
+        generate_565_bin(png_file, bin_file)
 
         with open(
             txt_file,
