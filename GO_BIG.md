@@ -138,7 +138,7 @@ The next section gives a few hints on turning CircleCapture.py into a stand-alon
 
 ### Make CircleCapture.exe
 [Top](#go-big "Top")<br>
-This is optional, you can run CircleCapture from the python command line shown above. However, this produces a file that can be double-clicked to run.
+This is optional, you can run CircleCapture from the python command line shown above. However, making a *.exe produces a file that can be double-clicked to run.
 
 There are several freeware methods to create a standalone *.exe from a python script. I used **Nuitka**.
 - I suggest making a separate environment for using Nuitka. I named my environment nuitka.
