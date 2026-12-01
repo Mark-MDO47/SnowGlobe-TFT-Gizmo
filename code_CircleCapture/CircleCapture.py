@@ -4,6 +4,18 @@ CircleCapture.py - capture a square portion of an image, displaying the
    inscribed circle, and resize to 480x480 *.png for use on SnowGlobe
 """
 
+import os
+import sys
+import tkinter as tk
+from tkinter import ttk
+from tkinter import filedialog
+from pathlib import Path
+
+from PIL import Image, ImageTk
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
+
 # https://github.com/Mark-MDO47 and ChatGPT using GPT 5.5 2026-06-16
 # https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md
 # Inputs: JPG / PNG / BMP / HEIC / HEIF
@@ -74,16 +86,6 @@ CircleCapture.py - capture a square portion of an image, displaying the
     # display_coordinate = original_coordinate * scale
 # and mouse positions are converted back using:
     # original_coordinate = display_coordinate / scale
-
-import os
-import sys
-import tkinter as tk
-from tkinter import ttk
-
-from PIL import Image, ImageTk
-from pillow_heif import register_heif_opener
-
-register_heif_opener()
 
 #
 # ============================================================================
@@ -207,6 +209,56 @@ OUTPUT_TEXT_SUFFIX = "_circle.txt"
 OUTPUT_BIN_SUFFIX = "_circle.bin"
 
 
+def select_image_file(dir_history_fname):
+    # try to find saved directory file
+    cwd_dir = Path(os.getcwd())
+    start_dir = cwd_dir if cwd_dir.is_dir() else Path.home()
+    saved_dir_file = os.path.join(start_dir,dir_history_fname)
+    if not os.path.isfile(saved_dir_file): # no file - write one
+        fptr = None
+        try:
+            fptr = open(saved_dir_file, 'wt')
+            fptr.write("%s\n" % start_dir)
+            fptr.close()
+        except:
+            fptr = None # cannot open file
+    else: # existing saved directory file - read it
+        try:
+            fptr = open(saved_dir_file, 'rt')
+            tmp = fptr.readline().strip()
+            fptr.close()
+            if os.path.isdir(tmp):
+                start_dir = tmp
+        except:
+            fptr = None # cannot open file
+
+    file_path = None
+    file_path = filedialog.askopenfilename(
+        initialdir=start_dir,
+        title="Select an Image",
+        filetypes=[
+            ("Image files", "*.heic *.heif *.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff"),
+            ("HEIC/HEIF files", "*.heic *.heif"),
+            ("JPEG/PNG files", "*.jpg *.jpeg *.png"),
+            ("All files", "*.*"),
+        ])
+
+    # askopenfilename returns an empty string "" if the user clicks Cancel
+    if (not file_path) or (not os.path.isfile(file_path)):
+        return None
+
+    # save directory path for this file
+    new_dir_path = os.path.split(file_path)[0]
+    try:
+        fptr = open(saved_dir_file, 'wt')
+        fptr.write("%s\n" % new_dir_path)
+        fptr.close()
+    except:
+        fptr = None # cannot open file
+    return Path(file_path)
+    # end select_image_file()
+
+
 #######################################################################
 # generate_565_bin(image_fname, bin_fname)
 #   reads image_fname (typically a *.png file) and outputs a binary file
@@ -255,7 +307,7 @@ def generate_565_bin(image_fname, bin_fname):
     fptr = open(bin_fname, "wb")
     fptr.write(ba)
     fptr.close()
-    # end generate_565_bin
+    # end generate_565_bin()
 
 
 #
@@ -900,33 +952,25 @@ class App:
 
 def main():
 
+    image_path = None # to force scope
+
     if len(sys.argv) != 2:
-
-        print()
-        print(
-            "Usage:"
-        )
-
-        print(
-            "    python CircleCapture.py imagefile"
-        )
-
-        print()
-
-        return
-
-    image_path = sys.argv[1]
+        image_path = select_image_file(".circle_capture.rc")
+        if None == image_path:
+            print()
+            print("Usage:")
+            print("    python CircleCapture.py\n       - will open file dialog")
+            print("    python CircleCapture.py imagefile")
+            print()
+            return
+    else:
+        image_path = sys.argv[1]
 
     root = tk.Tk()
 
-    root.title(
-        WINDOW_TITLE
-    )
+    root.title(WINDOW_TITLE)
 
-    App(
-        root,
-        image_path
-    )
+    App(root,image_path)
 
     root.mainloop()
 
