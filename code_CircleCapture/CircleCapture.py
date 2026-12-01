@@ -415,6 +415,7 @@ class CircleSelector:
         print("Saved:")
         print("   ", png_file)
         print("   ", txt_file)
+        print("   ", bin_file)
         print()
 
 
