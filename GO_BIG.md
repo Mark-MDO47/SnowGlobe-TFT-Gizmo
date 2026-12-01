@@ -25,6 +25,7 @@ I decided to make a bigger version of the Snow Globe.
 * [Software Parts List](#software-parts-list "Software Parts List")
 * [CircleCapture.py](#circlecapturepy "CircleCapture.py")
   * [Install Requirements](#install-requirements "Install Requirements")
+  * [Make CircleCapture.exe](#make-circlecaptureexe "Make CircleCapture.exe")
 * [Software Starting Point - qualia_paint.py and tablegen.py](#software-starting-point-\--qualia_paintpy-and-tablegenpy "Software Starting Point - qualia_paint.py and tablegen.py")
 * [Software Changes](#software-changes "Software Changes")
   * [Image File Format](#image-file-format "Image File Format")
