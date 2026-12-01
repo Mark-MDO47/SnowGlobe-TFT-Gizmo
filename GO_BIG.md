@@ -113,6 +113,12 @@ I used ChatGPT using GPT 5.5 to generate **CircleCapture.py**. So far I have mad
 | Ctrl+S           | Save PNG + metadata TXT | window click-X   | exit                    |
 | F1               | Open help this window   |                  |                         |
 
+
+Here are images of **CircleCapture.py** in action<br>
+<img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Circle Selector window">
+
+<img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window">
+
 ### Install Requirements
 [Top](#go-big "Top")<br>
 In order to run CircleCapture, there are some non-standard libraries to install. In the command below, replace **<your installer>** with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).
@@ -129,9 +135,6 @@ python CircleCapture.py <<<optional path to image filename>>>
 ```
 
 The next section gives a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe
-
-Here are images of **CircleCapture.py** in action<br>
-<img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window">
 
 ### Make CircleCapture.exe
 [Top](#go-big "Top")<br>
