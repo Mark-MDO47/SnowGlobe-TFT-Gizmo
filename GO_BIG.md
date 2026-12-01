@@ -121,13 +121,35 @@ In order to run CircleCapture, there are some non-standard libraries to install.
 <your installer> install pillow pillow-heif
 ```
 
-Here is an image of **CircleCapture.py** in action<br>
+Then you just run it with python. You can run it either with the path to the image file or just CircleCapture.py itself. If no image file is given, it will open a file dialog.
+
+```
+python CircleCapture.py <<<optional path to image filename>>>
+```
+
+The next section gives a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe
+
+Here are images of **CircleCapture.py** in action<br>
 <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window">
+
+### Make CircleCapture.exe
+[Top](#go-big "Top")<br>
+This is optional, you can run CircleCapture from the python command line shown above. However, this produces a file that can be double-clicked to run.
+
+There are several freeware methods to create a standalone *.exe from a python script. I used **Nuitka**.
+- I suggest making a separate environment for using Nuitka. I named my environment nuitka.
+- If you use Conda/Anaconda as I do and have already installed pillow and pillow-heif into the environment that will use Nuitka, it is probably best to remove them and install them using PIP
+  - conda remove --force pillow pillow-heif
+  - python -m pip install --upgrade --force-reinstall pillow pillow-heif
+- Then you can install Nuitka, also using PIP
+  - python -m pip install -U "Nuitka[onefile]"
+- Finally you can create the standalone *.exe
+  - python -m nuitka --mode=onefile --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleCapture.py
 
 ## Software Starting Point - qualia_paint.py and tablegen.py
 [Top](#go-big "Top")<br>
 
-**UPDATE - NO LONGER NEEDED FOR the 2.1 inch and 2.8 inch displays - see CircleCapture.py **
+**UPDATE - NO LONGER NEEDED FOR the 2.1 inch and 2.8 inch displays - see CircleCapture.py**
 
 The origin for **mdo_tablegen.py** (second stage of image processing after **CircleCapture.py**) is an Adafruit example called **tablegen.py**.<br>
 The origin for **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py** (the code running in the 2.1 inch and 2.8 inch ornaments) is an Adafruit example call **qualia_paint.py**.
