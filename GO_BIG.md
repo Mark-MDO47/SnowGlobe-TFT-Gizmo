@@ -135,13 +135,35 @@ Here are images of **CircleCapture.py** in action<br>
 
 | Sequence | Image |
 | --- | --- |
-| **1** If run without command line<br>File Selector for image file | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Image File Selector window"> | |
-| **2** allows image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
+| **1** If run without command line,<br>File Selector for image file | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Image File Selector window"> | |
+| **2** Allows image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
 
-
-### Install Requirements
+### Run CircleCapture.py and CircleDirector.exe
 [Top](#go-big "Top")<br>
-In order to run CircleCapture, there are some non-standard libraries to install. In the command below, replace **<your installer>** with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).
+If you know someone who has compiled **CircleCapture** and **CircleDirector** into stand-alone executables, you can just ask for those two files (*.exe for Windows versions) and place them in a directory of your choosing.
+- This is the easiest approach if you do not normally use python.
+
+You can run **CircleCapture.py** from python if you install the libraries as described below in the install section
+
+
+To run **CircleCapture.exe** or **CircleCapture.py**
+- To process just one image file, double-click **CircleCapture.exe** and choose the file.
+- Alternatively, from a command line type "python CircleCapture.py" and choose the file.
+
+To process an entire directory of image files, double-click **CircleDirector.exe**.
+- If **CircleCapture.exe** is **not** in the same directory as **CircleDirector.exe**, you will get a file dialog to select **CircleCapture.exe**
+- If a directory named **circle_images** is in the same directory as **CircleDirector.exe**, it will use that directory of images to process
+  - Otherwise, you will get a directory dialog to select the directory containing your images.
+
+### Install python for CircleCapture.py and CircleCapture.exe
+[Top](#go-big "Top")<br>
+In order to run or compile **CircleCapture.py** or **CircleDirector.py**, you must install **python** and also there are some non-standard libraries to install.
+
+There are many ways to install python on your PC. I used Conda/Anaconda. Otherwise use your installer of choice.
+
+Then install the non-standard libraries.
+
+In the command below, replace **<your installer>** with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).
 - In my environment I need to use **conda install --channel conda-forge** to find pillow-heif
 
 ```
