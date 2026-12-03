@@ -3,7 +3,7 @@
 
 **CircleDirector.py** is a utility that steps CircleCapture through an entire directory of image files.
 
-Both of these can be compiled into *.exe files that can be run by double-clicking. I have done this for Microsoft Windows files.
+Both of these can be compiled into *.exe files that can be run by double-clicking. I have done this for Windows files.
 
 **Table Of Contents**
 * [Top](#circlecapturepy-and-circledirectorpy "Top")
@@ -11,14 +11,16 @@ Both of these can be compiled into *.exe files that can be run by double-clickin
 
 ## CircleCapture.py
 [Top](#circlecapturepy-and-circledirectorpy "Top")<br>
-**CircleCapture.py** is a utility to capture a square/circle portion of an image, displaying the inscribed circle as if on a round display ornament, allow movement and resize of the circle, and on command save the contents of the square, resized to 480x480 *.png
-- Inputs: JPG / PNG / BMP / HEIC / HEIF
-- Outputs: 480x480 files in same directory as input
-  - <original>_circle.png
-  - <original>_circle.txt with metadata
-  - <original>_circle.bin can be copied into the **/pix** directory on the Qualia ESP32 processor used with the 2.1 or 2.8 inch display
+**CircleCapture.py** does the following
 - Preview automatically scaled to fit screen with full-resolution coordinate system
-- Help screen automatically displayed
+- It does this by displaying a controllable inscribed circle as if on a round display ornament.
+- Commands and mouse actions allow movement and resizing of the circle
+- Command to save performs resizing (480x480) and saving of the selected portion
+- Inputs: JPG / PNG / BMP / HEIC / HEIF
+- Outputs stored in the same directory as the original input image file:
+  - 480x480 image file in same directory as input named <original>_circle.png
+  - 480x480 TFT binary formatted file named  <original>_circle.bin
+  - metadata text file named <original>_circle.txt
 
 I used ChatGPT using GPT 5.5 to generate the original version of **CircleCapture.py**.
 
