@@ -232,8 +232,11 @@ Here are images of **CircleCapture.py** in action<br>
 If you know someone who has compiled **CircleCapture** and **CircleDirector** into stand-alone executables, you can just ask for those two files (*.exe for Windows versions) and place them in a directory of your choosing.
 - This is the easiest approach if you do not normally use python.
 
-You can run **CircleCapture.py** from python if you install the libraries as described below in the install section
+You can run **CircleCapture.py** from python if you install the libraries as described below in the install section.
 
+You cannot use **CircleDirector** (either *.exe or *.py) unless you have **CircleCapture.exe**
+- This is because it would require python to run **CircleCapture.py** (and a code change in **CircleDirector.py**)
+- If you installed python and libraries to do that, you might as well compile into *.exe and give copies to your friends ;^)
 
 To run **CircleCapture.exe** or **CircleCapture.py**
 - To process just one image file, double-click **CircleCapture.exe** and choose the file.
