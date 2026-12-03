@@ -2,6 +2,7 @@
 """
 CircleCapture.py - capture a square portion of an image, displaying the
    inscribed circle, and resize to 480x480 *.png for use on SnowGlobe
+https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo
 """
 
 import os
@@ -950,6 +951,13 @@ class App:
         self.selector.save_square()
 
 
+def usage():
+    print()
+    print("Usage:")
+    print("    python CircleCapture.py\n       - will open file dialog")
+    print("    python CircleCapture.py imagefile")
+    print()
+
 def main():
 
     image_path = None # to force scope
@@ -957,11 +965,10 @@ def main():
     if len(sys.argv) != 2:
         image_path = select_image_file(".circle_capture.rc")
         if None == image_path:
-            print()
-            print("Usage:")
-            print("    python CircleCapture.py\n       - will open file dialog")
-            print("    python CircleCapture.py imagefile")
-            print()
+            usage()
+            return
+    elif "-" == sys.argv[1][0]:
+            usage()
             return
     else:
         image_path = sys.argv[1]
