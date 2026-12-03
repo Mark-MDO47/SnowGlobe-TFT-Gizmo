@@ -11,7 +11,7 @@ Both of these can be compiled into *.exe files that can be run by double-clickin
 - Outputs: 480x480 files in same directory as input
   - <original>_circle.png
   - <original>_circle.txt with metadata
-  - <original>_circle.bin can be copied into /pix directory on 2.1 or 2.8 inch qualia processor
+  - <original>_circle.bin can be copied into the **/pix** directory on the Qualia ESP32 processor used with the 2.1 or 2.8 inch display
 - Preview automatically scaled to fit screen with full-resolution coordinate system
 - Help screen automatically displayed
 
@@ -33,14 +33,16 @@ I used ChatGPT using GPT 5.5 to generate the original version of **CircleCapture
 | Ctrl+S           | Save PNG + metadata TXT |
 
 
-You can read about the hardware that uses these images here
+You can read about the hardware that uses these *.bin image files here
 - https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md
 
-In order to run CircleCapture, there are some non-standard libraries to install. In the command below, replace **<your installer>** with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).
-
+In order to run CircleCapture, there are some non-standard libraries to install. In the command below, replace **<your installer>** with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).<br>
 ```
 <your installer> install pillow pillow-heif
 ```
+
+More details on installing and/or compiling to a *.exe can be found here
+- https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md
 
 Here is an image of **CircleCapture.py** in action<br>
 <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window">
