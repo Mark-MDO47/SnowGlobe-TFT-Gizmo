@@ -89,9 +89,96 @@ Here is a list of the software, both used in the 2.1 and 2.8 ornaments and used 
 | CircleDirector | utility to step CircleCapture through a directory of images | - https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md#circleDirectorpy<br>- https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/tree/master/code_CircleCapture |
 | mdo_tablegen | utility to read square image and converts to binary format - **NO LONGER NEEDED FOR the 2.1 inch and 2.8 inch displays - see CircleCapture.py** |  - https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md#software-starting-point---qualia_paintpy-and-tablegenpy<br> - https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md#image-file-format<br> - https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/tree/master/code_qualia_paint/mdo_tablegen_and_hextable |
 
+## Software Starting Point - qualia_paint.py and tablegen.py
+[Top](#go-big "Top")<br>
 
+**UPDATE - NO LONGER NEEDED FOR the 2.1 inch and 2.8 inch displays - see CircleCapture.py**
 
-## CircleCapture.py and CircleDirector.py
+The origin for **mdo_tablegen.py** (second stage of image processing after **CircleCapture.py**) is an Adafruit example called **tablegen.py**.<br>
+The origin for **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py** (the code running in the 2.1 inch and 2.8 inch ornaments) is an Adafruit example call **qualia_paint.py**.
+
+The original Adafruit **tablegen.py** and **hextable.py** can be found here:
+- https://github.com/adafruit/Uncanny_Eyes commit d2103e84aa33da9f6924885ebc06d880af8deeff
+- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/blob/master/mdo_qualia_paint/fromAdafruit_Uncanny_Eyes/tablegen.py and hextable.py
+
+The original Adafruit **qualia_paint.py** can be found here:
+- https://docs.circuitpython.org/projects/qualia/en/latest/examples.html
+- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/blob/master/mdo_qualia_paint/fromAdafruit_examples/qualia_paint__latest_2025-12-19.py
+
+The beginnings of my modifications and experiments from this code base is described here
+- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/blob/master/README.md#mdo_qualia_paint
+
+I made **mdo_** versions of the Adafruit examples **qualia_paint.py** and **tablegen.py**.
+- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/tree/master/mdo_qualia_paint
+- **mdo_tablegen.py** creates a .bin file from any of .jpg, .png or .bmp. The .bin is in exactly the correct format for use on these circular TFT displays.
+- **mdo_qualia_paint.py** reads these .bin files and can swap between them (plus other functionality not used for the SnowGlobe).
+
+As we shall see, **mdo_qualia_paint.py** was then changed to operate as **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py**.
+
+## Software Changes
+[Top](#go-big "Top")<br>
+Following is a description of the modifications from **mdo_qualia_paint.py** to **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py**.
+- It also has a short description of the modifications from **tablegen.py** to **mdo_tablegen.py**
+
+### Image File Format
+[Top](#go-big "Top")<br>
+When I started on **mdo_qualia_paint.py** I used **mdo_tablegen.py** to read an image file (.bmp, .png, .jpg) and create the C-language ***.h** file for the 16-bit RBG 565 format, then read that *.h file in **mdo_qualia_paint.py** and convert it at runtime to binary on the board. This took about 2.5 minutes to boot **mdo_qualia_paint.py** even after cropping the left 1/3 of the picture that is used for its controls.
+
+I modified **mdo_tablegen.py** to also create a **.bin** file that is a big-endian version of the data in raw binary. It now takes about 15 seconds to boot **mdo_qualia_paint.py** reading this **.bin** file.
+
+This **mdo_tablegen.py** will work for the Snow Globe project too. Maybe some minor changes...
+
+### Overall Organization
+[Top](#go-big "Top")<br>
+The **mdo_2.1_round_ornament.py** or **mdo_2.8_round_ornament.py** programs (derived originally from **qualia_paint.py**) start running the **main()** routine.<br>
+```python
+if __name__ == "__main__":
+    main()
+```
+
+**main()** gets the display hardware initialized and holds several key structures
+- **img_565** - a preallocated buffer for RGB 565 pixels, arranged per .bin file which is width-first
+  - this will hold the unmodified background image
+- **bitmap** - this is the image as displayed. If pixels are filled in here and auto_refresh set to True, it will show on the screen.
+- **list_of_bin** - list of .bin files in **pix** directory, sorted alphabetically 
+- **G_FLAKE_REGIONS** - list of [x_bgn, x_end, y_bgn, y_end] regions for snowflakes. Size and position are somewhat random.
+
+The primary actions of **main()** are
+- load_bitmap() - loads the first background image
+- start_snow() - puts "random-sized" snowflakes on "random-locations" in entire range of background image
+- while True:
+  - if time for this background image has expired, pick next image and do load_bitmap() and start_snow()
+  - else do move_snow() - if snowflake hits the bottom, it will refresh the snowflake into the top region of the display. Snowflakes move proportional to linear size (eat your heart out Isaac Newton!).
+
+### Performance
+[Top](#go-big "Top")<br>
+It still takes 15 seconds to load the **.bin**; I expected longer since we aren't cropping off 1/3 of the picture like mdo_qualia_paint. It takes 25 seconds from power-on but 15 seconds from storing program on USB drive. When looping with a 5 second delay for snow movement it takes 12 seconds, so it seems to take about 7 seconds to actually read .bin, display it, and start snow once the program is initialized.
+- This process shows as the snow holding still while reading .bin followed by a sweep across the screen replacing the background image, then appearance of snowflakes.
+
+Maybe I will make a later version **mdo_x.x_round_ornament** not write all the pixels that are not actually on the round display to speed things up. From a visual standpoint, the snow stops moving momentarily and then the image wipes across in about 2 to 3 seconds. Seems to work fine.
+
+On the other hand, the snow movement is definitely jerky compared to the TFT-Gizmo version.
+
+### Memory
+[Top](#go-big "Top")<br>
+One of the issues with the TFT-Gizmo version that I have not resolved is that if it tries to load background images one after another it will eventually crash from not being able to allocate the memory. This was something I wanted to absolutely not have happen in this Qualia round display version.
+
+I create the python list (type []) for img_565 early on and keep it in scope so we don't fragment RAM by allocating/deallocating it over and over.
+- This retains the 16-bit pixel information of the current background image. That will be a handy thing to have around as we move the snow sprites around.
+- This seems to be working - no RAM crashes - see robustness test below.
+
+#### 01 - Test of Memory Usage Robustness
+[Top](#go-big "Top")<br>
+My hope is that by starting with this code which is closer to the metal, I can avoid the memory problems I had with the TFT-Gizmo version.
+- The problem with debugging the TFT-Gizmo version is my lack of background knowledge in the display routines used. I was just using a shotgun approach to debug it. Admittedly I did find some issues and got it to last through 5 background changes instead of 2, but eventually I just used the reboot option.
+
+With **mdo_qualia_paint** I had never noticed this issue. However, the background switches were manually invoked and I had never tested the limits to see if there was a latent problem.
+
+The file **01_RobustnessTest.py** (an early version of mdo_x.x_round_ornament.py) changes the background every 10 seconds. I ran it for 20 hours and it was still going without a problem.
+
+Now that the 2.1 inch version it is hanging on the tree with snow falling I have not yet seen any indication of a memory problem or other crashing issue. The 2.8 inch version was started after Christmas so no Christmas tree to hang it in yet. Gives me something to look forward to!
+
+## Tools - CircleCapture.py and CircleDirector.py
 [Top](#go-big "Top")<br>
 **CircleCapture.py** is a utility to capture a square/circle portion of one image into a *.bin file for display on the 2.1 or 2.8 inch round display.
 
@@ -193,95 +280,6 @@ There are several freeware methods to create a standalone *.exe from a python sc
   - python -m pip install -U "Nuitka[onefile]"
 - Finally you can create the standalone *.exe
   - python -m nuitka --mode=onefile --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleCapture.py
-
-## Software Starting Point - qualia_paint.py and tablegen.py
-[Top](#go-big "Top")<br>
-
-**UPDATE - NO LONGER NEEDED FOR the 2.1 inch and 2.8 inch displays - see CircleCapture.py**
-
-The origin for **mdo_tablegen.py** (second stage of image processing after **CircleCapture.py**) is an Adafruit example called **tablegen.py**.<br>
-The origin for **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py** (the code running in the 2.1 inch and 2.8 inch ornaments) is an Adafruit example call **qualia_paint.py**.
-
-The original Adafruit **tablegen.py** and **hextable.py** can be found here:
-- https://github.com/adafruit/Uncanny_Eyes commit d2103e84aa33da9f6924885ebc06d880af8deeff
-- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/blob/master/mdo_qualia_paint/fromAdafruit_Uncanny_Eyes/tablegen.py and hextable.py
-
-The original Adafruit **qualia_paint.py** can be found here:
-- https://docs.circuitpython.org/projects/qualia/en/latest/examples.html
-- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/blob/master/mdo_qualia_paint/fromAdafruit_examples/qualia_paint__latest_2025-12-19.py
-
-The beginnings of my modifications and experiments from this code base is described here
-- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/blob/master/README.md#mdo_qualia_paint
-
-I made **mdo_** versions of the Adafruit examples **qualia_paint.py** and **tablegen.py**.
-- https://github.com/Mark-MDO47/expt_AdaFruit_TTL666_display/tree/master/mdo_qualia_paint
-- **mdo_tablegen.py** creates a .bin file from any of .jpg, .png or .bmp. The .bin is in exactly the correct format for use on these circular TFT displays.
-- **mdo_qualia_paint.py** reads these .bin files and can swap between them (plus other functionality not used for the SnowGlobe).
-
-As we shall see, **mdo_qualia_paint.py** was then changed to operate as **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py**.
-
-## Software Changes
-[Top](#go-big "Top")<br>
-Following is a description of the modifications from **mdo_qualia_paint.py** to **mdo_2.1_round_ornament.py** and **mdo_2.8_round_ornament.py**.
-- It also has a short description of the modifications from **tablegen.py** to **mdo_tablegen.py**
-
-### Image File Format
-[Top](#go-big "Top")<br>
-When I started on **mdo_qualia_paint.py** I used **mdo_tablegen.py** to read an image file (.bmp, .png, .jpg) and create the C-language ***.h** file for the 16-bit RBG 565 format, then read that *.h file in **mdo_qualia_paint.py** and convert it at runtime to binary on the board. This took about 2.5 minutes to boot **mdo_qualia_paint.py** even after cropping the left 1/3 of the picture that is used for its controls.
-
-I modified **mdo_tablegen.py** to also create a **.bin** file that is a big-endian version of the data in raw binary. It now takes about 15 seconds to boot **mdo_qualia_paint.py** reading this **.bin** file.
-
-This **mdo_tablegen.py** will work for the Snow Globe project too. Maybe some minor changes...
-
-### Overall Organization
-[Top](#go-big "Top")<br>
-The **mdo_2.1_round_ornament.py** or **mdo_2.8_round_ornament.py** programs (derived originally from **qualia_paint.py**) start running the **main()** routine.<br>
-```python
-if __name__ == "__main__":
-    main()
-```
-
-**main()** gets the display hardware initialized and holds several key structures
-- **img_565** - a preallocated buffer for RGB 565 pixels, arranged per .bin file which is width-first
-  - this will hold the unmodified background image
-- **bitmap** - this is the image as displayed. If pixels are filled in here and auto_refresh set to True, it will show on the screen.
-- **list_of_bin** - list of .bin files in **pix** directory, sorted alphabetically 
-- **G_FLAKE_REGIONS** - list of [x_bgn, x_end, y_bgn, y_end] regions for snowflakes. Size and position are somewhat random.
-
-The primary actions of **main()** are
-- load_bitmap() - loads the first background image
-- start_snow() - puts "random-sized" snowflakes on "random-locations" in entire range of background image
-- while True:
-  - if time for this background image has expired, pick next image and do load_bitmap() and start_snow()
-  - else do move_snow() - if snowflake hits the bottom, it will refresh the snowflake into the top region of the display. Snowflakes move proportional to linear size (eat your heart out Isaac Newton!).
-
-### Performance
-[Top](#go-big "Top")<br>
-It still takes 15 seconds to load the **.bin**; I expected longer since we aren't cropping off 1/3 of the picture like mdo_qualia_paint. It takes 25 seconds from power-on but 15 seconds from storing program on USB drive. When looping with a 5 second delay for snow movement it takes 12 seconds, so it seems to take about 7 seconds to actually read .bin, display it, and start snow once the program is initialized.
-- This process shows as the snow holding still while reading .bin followed by a sweep across the screen replacing the background image, then appearance of snowflakes.
-
-Maybe I will make a later version **mdo_x.x_round_ornament** not write all the pixels that are not actually on the round display to speed things up. From a visual standpoint, the snow stops moving momentarily and then the image wipes across in about 2 to 3 seconds. Seems to work fine.
-
-On the other hand, the snow movement is definitely jerky compared to the TFT-Gizmo version.
-
-### Memory
-[Top](#go-big "Top")<br>
-One of the issues with the TFT-Gizmo version that I have not resolved is that if it tries to load background images one after another it will eventually crash from not being able to allocate the memory. This was something I wanted to absolutely not have happen in this Qualia round display version.
-
-I create the python list (type []) for img_565 early on and keep it in scope so we don't fragment RAM by allocating/deallocating it over and over.
-- This retains the 16-bit pixel information of the current background image. That will be a handy thing to have around as we move the snow sprites around.
-- This seems to be working - no RAM crashes - see robustness test below.
-
-#### 01 - Test of Memory Usage Robustness
-[Top](#go-big "Top")<br>
-My hope is that by starting with this code which is closer to the metal, I can avoid the memory problems I had with the TFT-Gizmo version.
-- The problem with debugging the TFT-Gizmo version is my lack of background knowledge in the display routines used. I was just using a shotgun approach to debug it. Admittedly I did find some issues and got it to last through 5 background changes instead of 2, but eventually I just used the reboot option.
-
-With **mdo_qualia_paint** I had never noticed this issue. However, the background switches were manually invoked and I had never tested the limits to see if there was a latent problem.
-
-The file **01_RobustnessTest.py** (an early version of mdo_x.x_round_ornament.py) changes the background every 10 seconds. I ran it for 20 hours and it was still going without a problem.
-
-Now that the 2.1 inch version it is hanging on the tree with snow falling I have not yet seen any indication of a memory problem or other crashing issue. The 2.8 inch version was started after Christmas so no Christmas tree to hang it in yet. Gives me something to look forward to!
 
 ## Parts List Go Big 2.1
 [Top](#go-big "Top")<br>
