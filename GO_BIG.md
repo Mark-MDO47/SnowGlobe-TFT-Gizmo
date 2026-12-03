@@ -132,9 +132,9 @@ The **help screen** shows the following commands:
 | Ctrl+S           | Save PNG + metadata TXT |
 
 Here are images of **CircleCapture.py** in action<br>
-<img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Circle Selector window">
 
 | Sequence | Image |
+| --- | --- |
 | **1** If run without command line<br>File Selector for image file | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Image File Selector window"> | |
 | **2** allows image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
 
