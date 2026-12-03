@@ -91,14 +91,16 @@ Here is a list of the software, both used in the 2.1 and 2.8 ornaments and used 
 
 ## CircleCapture.py and CircleDirector.py
 [Top](#go-big "Top")<br>
-**CircleCapture.py** is a utility to capture a square/circle portion of one image for display on the 2.1 or 2.8 inch round display.
+**CircleCapture.py** is a utility to capture a square/circle portion of one image into a *.bin file for display on the 2.1 or 2.8 inch round display.
 
 **CircleDirector.py** is a utility that steps CircleCapture through an entire directory of image files.
 
 Following are more complete descriptions of these utilities and how to prepare for their use, including generating stand-alone runnable versions.
 
-**CircleCapture.py**
-- Preview automatically scaled to fit screen with full-resolution coordinate system
+### CircleCapture.py
+[Top](#go-big "Top")<br>
+**CircleCapture.py** does the following:
+- Preview automatically scaled to fit screen with full-resolution coordinate system, help screen to side
 - It does this by displaying a controllable inscribed circle as if on a round display ornament.
 - Commands and mouse actions allow movement and resizing of the circle
 - Command to save performs resizing (480x480) and saving of the selected portion
@@ -112,21 +114,30 @@ The *.bin output of **CircleCapture.py** can be used for the 2.1 inch and 2.8 in
 
 I used ChatGPT using GPT 5.5 to generate **CircleCapture.py**. So far I have made only modest changes by hand.
 
-| Control          | Function                | Control          | Function                |          
-| ---------------- | ----------------------- | ---------------- | ----------------------- |
-| Mouse drag       | Move circle             | Mouse wheel      | Radius ±5 px            |
-| Arrow            | Move 100 px             | Shift++          | Radius +10 px           |
-| Shift+Arrow      | Move 10 px              | +                | Radius +1 px            |
-| Ctrl+Shift+Arrow | Move 1 px               | Shift+-          | Radius -10 px           |
-| M or m           | Center circle, max size | -                | Radius -1 px            |
-| Ctrl+S           | Save PNG + metadata TXT | window click-X   | exit                    |
-| F1               | Open help this window   |                  |                         |
+The **help screen** shows the following commands:
 
+| Control          | Function                |
+| ---------------- | ----------------------- |
+| F1               | Open help this window   |
+| Mouse drag       | Move circle             |
+| Mouse wheel      | Radius ±5 px            |
+| Arrow            | Move 100 px             |
+| Shift+Arrow      | Move 10 px              |
+| Ctrl+Shift+Arrow | Move 1 px               |
+| +                | Radius +1 px            |
+| Shift++          | Radius +10 px           |
+| -                | Radius -1 px            |
+| Shift+-          | Radius -10 px           |
+| M or m           | Center circle of max size |
+| Ctrl+S           | Save PNG + metadata TXT |
 
 Here are images of **CircleCapture.py** in action<br>
 <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Circle Selector window">
 
-<img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window">
+| Sequence | Image |
+| **1** If run without command line<br>File Selector for image file | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Image File Selector window"> | |
+| **2** allows image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
+
 
 ### Install Requirements
 [Top](#go-big "Top")<br>
