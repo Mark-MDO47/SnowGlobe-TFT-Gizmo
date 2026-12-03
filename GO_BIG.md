@@ -23,7 +23,7 @@ I decided to make a bigger version of the Snow Globe.
     * [3D Printed Mount for GO BIG and GO BIGGER](#3d-printed-mount-for-go-big-and-go-bigger "3D Printed Mount for GO BIG and GO BIGGER")
     * [Entrance for USB Cable in Plastic Globe](#entrance-for-usb-cable-in-plastic-globe "Entrance for USB Cable in Plastic Globe")
 * [Software Parts List](#software-parts-list "Software Parts List")
-* [CircleCapture.py](#circlecapturepy "CircleCapture.py")
+* [CircleCapture.py and CircleDirector.py](#circlecapturepy-and-circledirectorpy "CircleCapture.py and CircleDirector.py")
   * [Install Requirements](#install-requirements "Install Requirements")
   * [Make CircleCapture.exe](#make-circlecaptureexe "Make CircleCapture.exe")
 * [Software Starting Point - qualia_paint.py and tablegen.py](#software-starting-point-\--qualia_paintpy-and-tablegenpy "Software Starting Point - qualia_paint.py and tablegen.py")
