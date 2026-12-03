@@ -15,7 +15,7 @@ Both of these can be compiled into *.exe files that can be run by double-clickin
 - Preview automatically scaled to fit screen with full-resolution coordinate system
 - Help screen automatically displayed
 
-I used ChatGPT using GPT 5.5 to generate **CircleCapture.py**.
+I used ChatGPT using GPT 5.5 to generate the original version of **CircleCapture.py**.
 
 | Control          | Function                |
 | ---------------- | ----------------------- |
