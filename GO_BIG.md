@@ -225,7 +225,7 @@ Here are images of **CircleCapture.py** in action<br>
 | Sequence | Image |
 | --- | --- |
 | **1** If run without command line,<br>File Selector for image file | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Image File Selector window"> | |
-| **2** Allows image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
+| **2** Allows output image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
 
 ### Run CircleCapture.py and CircleDirector.exe
 [Top](#go-big "Top")<br>
