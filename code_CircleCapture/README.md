@@ -1,4 +1,11 @@
 # CircleCapture.py and CircleDirector.py
+**CircleCapture.py** is a utility to capture a square/circle portion of one image for display on the 2.1 or 2.8 inch round display.
+
+**CircleDirector.py** is a utility that steps CircleCapture through a directory of images.
+
+Both of these can be compiled into *.exe files that can be run by double-clicking. I have done this for Microsoft Windows files.
+
+## CircleCapture.py
 **CircleCapture.py** is a utility to capture a square/circle portion of an image, displaying the inscribed circle as if on a round display ornament, allow movement and resize of the circle, and on command save the contents of the square, resized to 480x480 *.png
 - Inputs: JPG / PNG / BMP / HEIC / HEIF
 - Outputs: 480x480 files in same directory as input
