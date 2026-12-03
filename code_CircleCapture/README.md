@@ -10,6 +10,7 @@ Both of these can be compiled into *.exe files that can be run by double-clickin
 * [CircleCapture.py](#circlecapturepy "CircleCapture.py")
 
 ## CircleCapture.py
+[Top](#circlecapturepy-and-circledirectorpy "Top")<br>
 **CircleCapture.py** is a utility to capture a square/circle portion of an image, displaying the inscribed circle as if on a round display ornament, allow movement and resize of the circle, and on command save the contents of the square, resized to 480x480 *.png
 - Inputs: JPG / PNG / BMP / HEIC / HEIF
 - Outputs: 480x480 files in same directory as input
