@@ -189,9 +189,9 @@ Following are more complete descriptions of these utilities and how to prepare f
 ### CircleCapture.py
 [Top](#go-big "Top")<br>
 **CircleCapture.py** does the following:
-- Preview automatically scaled to fit screen with full-resolution coordinate system, help screen to side
-- It does this by displaying a controllable inscribed circle as if on a round display ornament.
-- Commands and mouse actions allow movement and resizing of the circle
+- Preview image automatically scaled to fit screen with full-resolution coordinate system, and a help screen to the side
+- It displays in the preview a controllable inscribed circle/square as if on a round display ornament.
+- Commands and mouse actions allow movement and resizing of the circle/square
 - Command to save performs resizing (480x480) and saving of the selected portion
 - Inputs: JPG / PNG / BMP / HEIC / HEIF
 - Outputs stored in the same directory as the original input image file:
@@ -201,7 +201,7 @@ Following are more complete descriptions of these utilities and how to prepare f
 
 The *.bin output of **CircleCapture.py** can be used for the 2.1 inch and 2.8 inch displays.
 
-I used ChatGPT using GPT 5.5 to generate **CircleCapture.py**. So far I have made only modest changes by hand.
+I used ChatGPT 5.5 to generate **CircleCapture.py**. So far I have made only modest changes by hand.
 
 The **help screen** shows the following commands:
 
