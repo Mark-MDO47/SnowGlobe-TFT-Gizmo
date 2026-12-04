@@ -201,7 +201,7 @@ Following are more complete descriptions of these utilities and how to prepare f
 - It displays in the preview a controllable inscribed circle/square as if on a round display ornament.
 - Commands and mouse actions allow movement and resizing of the circle/square
 - Command to save performs resizing (480x480) and saving of the selected portion
-- Inputs: JPG / PNG / BMP / HEIC / HEIF
+- Inputs: JPG / JPEG / PNG / BMP / HEIC / HEIF / TIF / TIFF / WEBP
 - Outputs stored in the same directory as the original input image file:
   - 480x480 image file in same directory as input named <original>_circle.png
   - 480x480 TFT binary formatted file named  <original>_circle.bin
