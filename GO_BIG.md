@@ -35,7 +35,7 @@ I decided to make a bigger version of the Snow Globe.
   * [CircleCapture.py](#circlecapturepy "CircleCapture.py")
   * [Run CircleCapture.py and CircleDirector.exe](#run-circlecapturepy-and-circledirectorexe "Run CircleCapture.py and CircleDirector.exe")
   * [Install python for CircleCapture.py and CircleCapture.exe](#install-python-for-circlecapturepy-and-circlecaptureexe "Install python for CircleCapture.py and CircleCapture.exe")
-  * [Make CircleCapture.exe](#make-circlecaptureexe "Make CircleCapture.exe")
+  * [Make CircleCapture.exe and CircleDirector.exe](#make-circlecaptureexe-and-circledirectorexe "Make CircleCapture.exe and CircleDirector.exe")
 * [Parts List Go Big 2.1](#parts-list-go-big-21 "Parts List Go Big 2.1")
 * [Parts List Go Bigger 2.8](#parts-list-go-bigger-28 "Parts List Go Bigger 2.8")
 * [First Steps - Factory Reset and Install Circuit Python](#first-steps-\--factory-reset-and-install-circuit-python "First Steps - Factory Reset and Install Circuit Python")
