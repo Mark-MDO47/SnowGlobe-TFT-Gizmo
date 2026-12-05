@@ -301,6 +301,7 @@ Here is how I used **Nuitka** to create a standalone *.exe from a python script.
   - python -m pip install -U "Nuitka[onefile]"
 - Finally you can create the standalone *.exe
   - python -m nuitka --mode=standalone --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleCapture.py
+  - python -m nuitka --mode=standalone --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleDirector.py
 
 ## Parts List Go Big 2.1
 [Top](#go-big "Top")<br>
