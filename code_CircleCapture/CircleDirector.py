@@ -13,30 +13,75 @@ from tkinter import filedialog
 from tkinter import messagebox
 from pathlib import Path
 
-CIRC_CAPT_EXE = "CircleCapture.exe"
-CIRC_IMAGES_DIR = "circle_images"
-
+CIRC_CAPT_EXECUTABLES = "CircleCapture.exe" # "CircleCapture.exe CircleCapture.py"
 IMAGE_EXTENSIONS = ("*.heic *.heif *.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff")
+CIRC_IMAGES_DIR = "circle_images"
 
 ###################################################################################
 # main() routine
 #
 def main(argv_0):
+    # take a first guess at where things are
     cwd_dir = Path(os.getcwd())
-    circ_capt_exe = os.path.join(cwd_dir,CIRC_CAPT_EXE)
     circle_images_dir =os.path.join(cwd_dir,CIRC_IMAGES_DIR)
+    for fname in CIRC_CAPT_EXECUTABLES.split(" "):
+        circ_capt_exe = os.path.join(cwd_dir,fname)
+        if os.path.isfile(circ_capt_exe):
+            break
+        else:
+            circ_capt_exe = ""
+
+    # things that will help us tell if we found what we need
+    IMAGE_EXT_CHECK = IMAGE_EXTENSIONS.replace("*", "").split(" ")
+    CIRC_CAPT_EXE_CHECK = CIRC_CAPT_EXECUTABLES.replace("*", "").split(" ") # replace there if base changed without looking at code
     list_images = [] # we will use length to determine if images in selected directory
     keep_trying = True
-    IMAGE_EXT_CHECK = IMAGE_EXTENSIONS.replace("*", "").split(" ")
 
-    # loop until we find CircleCapture.exe or user chooses to not keep_trying
-    while keep_trying and ((not os.path.isfile(circ_capt_exe)) or (-1 == circ_capt_exe.find(CIRC_CAPT_EXE))):
+    # subprocess.CREATE_NO_WINDOW is Windows only; causes exception for Linux/Mac
+    cflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+
+
+
+    # calculate my_filetypes and my_title for the file dialog box
+    my_filetypes = []
+    my_title = ""
+    for a_fname in CIRC_CAPT_EXE_CHECK:
+        my_title += a_fname if (0 == len(my_title)) else " or " + a_fname
+        a_ext = os.path.splitext(a_fname)[1].lower()
+        my_filetypes.append(((a_fname, "*" + a_ext)))
+    my_filetypes.append(("All files", "*.*"))
+
+    # loop until we find (CircleCapture.exe or CircleCapture.py) or user chooses to not keep_trying
+    ret_file_name = ""
+    while keep_trying and ((not os.path.isfile(circ_capt_exe)) or (ret_file_name not in CIRC_CAPT_EXE_CHECK)):
         circ_capt_exe = filedialog.askopenfilename(initialdir=cwd_dir,
-                title="Select %s" % CIRC_CAPT_EXE,
-                filetypes=[(CIRC_CAPT_EXE, "*.exe"),("All files", "*.*")])
-        if (not circ_capt_exe) or (-1 == circ_capt_exe.find(CIRC_CAPT_EXE)):
-            keep_trying = messagebox.askretrycancel("Keep trying?", "%s not selected. Keep trying?" % CIRC_CAPT_EXE)
-            continue
+                title="Select %s" % my_title,
+                filetypes=my_filetypes)
+        ret_file_name = ""
+        if circ_capt_exe and (0 != len(circ_capt_exe)):
+            ret_file_name = os.path.split(circ_capt_exe)[1]
+        if ret_file_name not in CIRC_CAPT_EXE_CHECK:
+            keep_trying = messagebox.askretrycancel("Keep trying?", "%s not selected. Keep trying?" % my_title)
+
+    """
+    # Too many oddities if we have python script - maybe they don't have the right libraries, etc.'
+    # if circ_capt_exe is a python file script (not an executable), see if the user has a python environment to try it in
+    if os.path.splitext(circ_capt_exe)[1].lower() in (".py"):
+        a_split = os.path.split(circ_capt_exe)
+        xbase_path = a_split[0]
+        fname = a_split[1]
+        run_string_list = ("python", "--version")
+        result = subprocess.run(run_string_list, creationflags=cflags,
+                    capture_output=True, cwd=xbase_path)
+        text = result.stdout.decode("utf-8", errors="replace")
+        if -1 == text.lower().find("python"):
+            messagebox.showerror(
+                title="ERROR: No Python in Path",
+                message="You selected %s but there is no python interpretter in your PATH.\nPlease search for above message in\nhttps://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md\nto see alternatives." % fname
+            )
+            keep_trying = False
+    """
+
 
     # loop until we find a directory with images or user chooses to not keep_trying
     while keep_trying and (0 == len(list_images)):
@@ -58,21 +103,31 @@ def main(argv_0):
         if 0 == len(list_images):
             keep_trying = messagebox.askretrycancel("Keep trying?", "Selected directory had no Images. Keep trying?")
             circle_images_dir  = ""
-            continue
 
-    if keep_trying:
-        # subprocess.CREATE_NO_WINDOW is Windows only; causes exception for Linux/Mac
-        cflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
-        xbase_path = os.path.split(circ_capt_exe)[0]
-        for name in list_images:
-            full_name = os.path.join(circle_images_dir,name)
-            # result = subprocess.run([circ_capt_exe, full_name],
-            #             creationflags=cflags, cwd=xbase_path)
-            result = subprocess.run([circ_capt_exe, full_name],
-                        creationflags=cflags, capture_output=True, cwd=xbase_path)
-            text = result.stdout.decode("utf-8", errors="replace")
-            print("Output for %s:\n%s" % (name, text))
-            print("")
+    # we either have our *.exe/*.py file and the image directory or we don't
+    if not keep_trying:
+        return
+
+    # we will start in the current working directory of the *.exe/*.py
+    a_split = os.path.split(circ_capt_exe)
+    xbase_path = a_split[0]
+
+    # Our run string either starts with python or it doesn't
+    #   we use a list to avoid issues with blank spaces in paths
+    tmp_string_list = []
+    if -1 != a_split[1].lower().find(".py"):
+        tmp_string_list.append("python")
+    tmp_string_list.append(circ_capt_exe)
+
+    # step through the image files one at a time
+    for name in list_images:
+        full_name_list = [os.path.join(circle_images_dir,name)]
+        run_string_list = tmp_string_list + full_name_list
+        result = subprocess.run(run_string_list, creationflags=cflags,
+                    capture_output=True, cwd=xbase_path)
+        text = result.stdout.decode("utf-8", errors="replace")
+        print("Output for %s:\n%s" % (name, text))
+        print("")
 
     # end main()
 
@@ -86,7 +141,7 @@ if __name__ == "__main__":
 
     my_parser = argparse.ArgumentParser(prog='CircleDirector',
         formatter_class=argparse.RawTextHelpFormatter,
-        description="step %s through a directory of images" % CIRC_CAPT_EXE,
+        description="step %s through a directory of images" % CIRC_CAPT_EXECUTABLES,
         epilog="""Example:
 python CircleDirector.py
    easiest when CircleDirector is run from the same directory as %s
@@ -94,7 +149,7 @@ python CircleDirector.py
 python CircleDirector.py
    if no %s found, open dialog to find it
    if no %s found, open dialog to find it
-""" % (CIRC_CAPT_EXE, CIRC_IMAGES_DIR, CIRC_CAPT_EXE, CIRC_IMAGES_DIR),
+""" % (CIRC_CAPT_EXECUTABLES, CIRC_IMAGES_DIR, CIRC_CAPT_EXECUTABLES, CIRC_IMAGES_DIR),
         usage='%(prog)s')
     args = my_parser.parse_args()
 
