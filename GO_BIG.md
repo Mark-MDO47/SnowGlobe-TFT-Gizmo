@@ -22,6 +22,7 @@ I decided to make a bigger version of the Snow Globe.
   * [Hardware for GO BIG and GO BIGGER](#hardware-for-go-big-and-go-bigger "Hardware for GO BIG and GO BIGGER")
     * [3D Printed Mount for GO BIG and GO BIGGER](#3d-printed-mount-for-go-big-and-go-bigger "3D Printed Mount for GO BIG and GO BIGGER")
     * [Entrance for USB Cable in Plastic Globe](#entrance-for-usb-cable-in-plastic-globe "Entrance for USB Cable in Plastic Globe")
+      * [FIRST APPROACH DID NOT WORK](#first-approach-did-not-work "FIRST APPROACH DID NOT WORK")
 * [Software Parts List](#software-parts-list "Software Parts List")
 * [Software Starting Point - qualia_paint.py and tablegen.py](#software-starting-point-\--qualia_paintpy-and-tablegenpy "Software Starting Point - qualia_paint.py and tablegen.py")
 * [Software Changes](#software-changes "Software Changes")
