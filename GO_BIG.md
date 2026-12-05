@@ -279,9 +279,14 @@ python CircleCapture.py <<<optional path to image filename>>>
 
 The next section gives a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe
 
-### Make CircleCapture.exe
+### Make CircleCapture.exe and CircleDirector.exe
 [Top](#go-big "Top")<br>
-This is optional, you can run CircleCapture from the python command line shown above. However, making a *.exe produces a file that can be double-clicked to run.
+This is optional, you can run CircleCapture from the python command line shown above. However, making a *.exe produces a file that can be double-clicked to run. Also, it allows using CircleDirector to step CircleCapture through an entire directory.
+
+If you are creating executables for these tools, take a look at this license file which should be included with the compressed executable when it is given to anyone. I don't think it is difficult to comply with. As explained to me by Gemini 4 Hydrogen, all the libraries included are compatible with the MIT license as long as we compile with --mode=standalone and include the THIRD-PARTY-NOTICES.txt with the distributed tools. See TLDR below for more details.
+- https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/THIRD-PARTY-NOTICES.txt
+
+**TLDR** Need to include the libheif license/copyright text with your distribution and keep libheif dynamically linked (which Nuitka does automatically by placing the .dll / .so / .dylib files inside your standalone distribution folder). Note: Avoid Nuitka's --onefile mode if you want strict textbook LGPL compliance, as --standalone keeps the shared libraries separate and replaceable by the user.
 
 There are several freeware methods to create a standalone *.exe from a python script. I used **Nuitka**.
 - I suggest making a separate environment for using Nuitka. I named my environment nuitka.
@@ -291,7 +296,7 @@ There are several freeware methods to create a standalone *.exe from a python sc
 - Then you can install Nuitka, also using PIP
   - python -m pip install -U "Nuitka[onefile]"
 - Finally you can create the standalone *.exe
-  - python -m nuitka --mode=onefile --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleCapture.py
+  - python -m nuitka --mode=standalone --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleCapture.py
 
 ## Parts List Go Big 2.1
 [Top](#go-big "Top")<br>
