@@ -77,7 +77,7 @@ To process an entire directory of image files, double-click **CircleDirector.exe
 
 ## Install python for CircleCapture.py and CircleCapture.exe
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
-In order to run or compile **CircleCapture.py** or **CircleDirector.py**, you must install **python** and also there are some non-standard libraries to install for **CircleCapture.py** to allow it to read iPhone-style *.heic-style images.
+In order to run or compile **CircleCapture.py** or **CircleDirector.py**, you must install **python** and also there are some non-standard libraries to install for **CircleCapture.py** to allow it to read iPhone-style *.heic/*.heif images.
 
 ### Install Python Base
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
@@ -86,8 +86,17 @@ There are many ways to install python on your PC. I used Conda/Anaconda. Otherwi
 
 ### Install Non-Standard Python Libraries
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
-In the command below, replace **<your installer>** with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).
-- In my environment I need to use **conda install --channel conda-forge** to find pillow-heif
+As mentioned earlier, we need this step to process iPhone-style images.
+- If you don't need to process iPhone-style images, you can:
+  - edit CircleCapture.py
+  - change the line **INCLUDE_HEIF = True** to **INCLUDE_HEIF = False**
+  - debug to find any bugs from my half-hearted effort to allow this (caveat programmor)
+  - ignore the non-standard libraries, ignore the need for avoiding **--mode=onefile**
+  - consult **one or more advisors** to determine if you need something like **THIRD-PARTY-NOTICES.txt**, etc.
+- Or you can go ahead and use the hints below
+
+In the command below, replace <**your installer**> with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).
+- In my environment I needed to use **conda install --channel conda-forge** to find pillow-heif before doing the command below.
 
 ```
 <your installer> install pillow pillow-heif
@@ -101,24 +110,21 @@ Then you can just run CircleCapture.py python. You can run it either with the pa
 python CircleCapture.py <optional path to image filename>
 ```
 
-Note that some python installations may require you to type python3 or some such. If so, please consult **one or more advisors**.
+Note that some python installations may require you to type python3 instead of python or some such. If so, please consult **one or more advisors**.
 
 ## Make CircleCapture.exe and CircleDirector.exe
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 This is optional, you can run CircleCapture from the python command line shown above. 
 
-However, making a *.exe produces a file that can be double-clicked to run. Also, it allows using CircleDirector to step CircleCapture through an entire directory.
+However, making a *.exe produces a file that can be double-clicked to run. Also, it allows using **CircleDirector** to step **CircleCapture** through an entire directory.
 
-Here are a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe and CircleDirector.py into CircleDirector.exe.
-- Note that all of my experience in this area is using **Nuitka** to produce Windows executables.
+Here are a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe and CircleDirector.py into CircleDirector.exe. There are several freeware methods to create a standalone *.exe from a python script. I used **Nuitka** and made Windows executables.
+- Note that **all** of my experience in this area is using **Nuitka** to produce Windows executables.
 - If you are using a different tool or running a different operating system, please consult **one or more advisors**.
 
-There are several freeware methods to create a standalone *.exe from a python script. As mentioned above used **Nuitka** and made Windows executables.
-
-When creating executables for these tools, take a look at this license file which should be included with the compressed executable when it is given to anyone. I don't think it is difficult to comply with, at least in my case.
-
-As explained to me by Gemini 4 Hydrogen, all the libraries included are compatible with the MIT license used in this repository if we compile with **Niutka** using --mode=standalone and include the THIRD-PARTY-NOTICES.txt with the distributed tools. See TLDR below for more details.
+When creating executables for these tools, take a look at the license file below which should be included with the compressed executable when it is given to anyone. I don't think it is difficult to comply with, at least in my case.
 - https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/THIRD-PARTY-NOTICES.txt
+- As explained to me by **Gemini 4 Hydrogen**, all the libraries included are compatible with the MIT license used in this repository if we compile with **Niutka** using **--mode=standalone** and include the THIRD-PARTY-NOTICES.txt with the distributed tools. See TLDR below for more details.
 
 **TLDR** Need to include the libheif license/copyright text with your distribution and keep libheif dynamically linked (which Nuitka does automatically by placing the .dll / .so / .dylib files inside your standalone distribution folder). Note: Avoid Nuitka's --onefile mode if you want strict textbook LGPL compliance, as --standalone keeps the shared libraries separate and replaceable by the user.
 
