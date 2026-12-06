@@ -61,6 +61,7 @@ Here are images of **CircleCapture.py** in action<br>
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 If you know someone who has compiled **CircleCapture** and **CircleDirector** into stand-alone executables, you can just ask for those two files (*.exe for Windows versions) and place them in a directory of your choosing.
 - This is the easiest approach if you do not normally use python.
+- You can run CircleCapture.exe to process one image file or CircleDirector.exe to process a directory of files.
 
 You can run **CircleCapture.py** from python if you install the libraries as described below in the install section.
 
@@ -140,3 +141,35 @@ Here is how I used **Nuitka** to create a standalone *.exe from a python script.
 - Finally you can create the standalone *.exe
   - python -m nuitka --mode=standalone --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleCapture.py
   - python -m nuitka --mode=standalone --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleDirector.py
+
+## Run CircleDirector.exe and CircleCapture.exe
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
+if you have CircleDirector.exe and CircleCapture.exe, either from a friend or from compiling them yourself, you can run CircleDirector.exe to step CircleCapture.exe through a directory of images.
+- Note that CircleDirector.exe expects the executable for CircleCapture.py to be named CircleCapture.exe.
+- If your operating system does not follow this convention, I suggest renaming the executable by hand
+  - Hopefully that doesn't cause issues...
+- Alternatively, you can edit CircleDirector.py to replace CircleCapture.exe with the name of whatever your executable is.
+
+Using CircleDirector.exe means that the Info/License screen shows up only for the first image file in the directory
+- Sorry for that inconvenience, we live in a world of lawyers
+
+The simplest way to run CircleDirector.exe is the follwoing:
+- **CircleDirector.exe** and **CircleCapture.exe** are in the same directory
+- Inside that same directory there is a sub-directory named **circle_images** that has the image files
+
+If that is the case, **CircleDirector.exe** will find **CircleCapture.exe** and **circle_images** and will not need to ask you to locate those.
+
+On the other hand, if **CircleDirector.exe** cannot find one of those, it will ask you to show it where they are with file and/or directory dialogs.
+- If your desktop is cluttered with many windows, these dialogs might sometimes be hidden behind one of them. If nothing is happening, look around to see if there is an open dialog waiting for your response.
+
+Then it will run **CircleCapture.exe** on each of the image files in the image directory.
+- As before, the output files will be stored in the same image directory. For example image.jpg generates
+  - image_circle.txt - metadata so you can line up to reproduce the exact same outputs
+  - image_circle.png - the 480x480 image captured
+  - image_circle.bin - the 480x480 image in a binary TFT format that can be directly DMA's to the display
+
+All the *.bin files can be copied to the Qualia ESP32 **pix** directory in the root of it's USB "disk".
+- if you wish you can rename them, but keep the **.bin** extension
+- in my experience, about 20 *.bin files will fit without optimizing the Qualia libraries
+
+Good luck and caveat programmor!
