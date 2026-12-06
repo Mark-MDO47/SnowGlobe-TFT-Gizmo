@@ -149,7 +149,7 @@ Here is how I used **Nuitka** to create a standalone *.exe from a python script.
 
 ### Packaging the .exe Files - Nuitka
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
-This describes packaging Nuitka-generated files for the Windows environment.
+This describes packaging **Nuitka-generated files for the Windows environment**.
 
 After making the *.exe files, you will have the following sub-directories
 - CircleCapture.build
@@ -161,7 +161,7 @@ The *.build directories are temporary for use in generating the *.dist directori
 - these can be discarded or ignored
 
 The *.dist directories are the distribution directories.
-- The *.py files were designed to have CircleCapture.py use **import** for each library used by CircleDirector.py.
+- The *.py files were designed to have CircleCapture.py use **import** for each library used by CircleDirector.py, even those that CircleCapture.py did not use.
 - This means that the CircleCapture.build sub-directory can be used for both CircleCapture.exe and CircleDirector.exe
 
 So I copied CircleDirector.exe into CircleCapture.build
