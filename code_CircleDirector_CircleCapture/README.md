@@ -57,7 +57,7 @@ Here are images of **CircleCapture.py** in action<br>
 | **1** If run without command line,<br>File Selector for image file | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/CircleCaptureSelectAnImage.jpg" width="400" alt="Image File Selector window"> | |
 | **2** Allows output image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
 
-## Run CircleCapture.py and CircleDirector.exe
+## Run CircleCapture.py and do not run CircleDirector.py
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 If you know someone who has compiled **CircleCapture** and **CircleDirector** into stand-alone executables, you can just ask for those two files (*.exe for Windows versions) and place them in a directory of your choosing.
 - This is the easiest approach if you do not normally use python.
