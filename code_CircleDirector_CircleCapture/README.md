@@ -77,12 +77,15 @@ To process an entire directory of image files, double-click **CircleDirector.exe
 
 ## Install python for CircleCapture.py and CircleCapture.exe
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
-In order to run or compile **CircleCapture.py** or **CircleDirector.py**, you must install **python** and also there are some non-standard libraries to install.
+In order to run or compile **CircleCapture.py** or **CircleDirector.py**, you must install **python** and also there are some non-standard libraries to install for **CircleCapture.py** to allow it to read iPhone-style *.heic-style images.
 
+### Install Python Base
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 There are many ways to install python on your PC. I used Conda/Anaconda. Otherwise use your installer of choice.
+- For help I recommend you to choose **one or more advisors** from the many websites and videos of the internet or the artificial/super intelligence of your choice for advice in this area.
 
-Then install the non-standard libraries.
-
+### Install Non-Standard Python Libraries
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 In the command below, replace **<your installer>** with your installer. It is likely to be either **pip** (standard Python package manager) or **conda** (Anaconda/Conda).
 - In my environment I need to use **conda install --channel conda-forge** to find pillow-heif
 
@@ -90,10 +93,12 @@ In the command below, replace **<your installer>** with your installer. It is li
 <your installer> install pillow pillow-heif
 ```
 
-Then you just run it with python. You can run it either with the path to the image file or just CircleCapture.py itself. If no image file is given, it will open a file dialog.
+If your "pip install" or "conda install" command gets an error, again consult **one or more advisors**.
+
+Then you can just run CircleCapture.py python. You can run it either with the path to the image file on the command line or just CircleCapture.py itself. If no image file is given, it will open a file dialog for you to choose an image file.
 
 ```
-python CircleCapture.py <<<optional path to image filename>>>
+python CircleCapture.py **optional path to image filename**
 ```
 
 The next section gives a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe
