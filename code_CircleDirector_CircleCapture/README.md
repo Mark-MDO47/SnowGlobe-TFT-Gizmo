@@ -7,9 +7,15 @@
 
 Following are more complete descriptions of these utilities and how to prepare for their use, including generating stand-alone runnable versions.
 
+**Table Of Contents**
+* [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")
+* [CircleCapture.py](#circlecapturepy "CircleCapture.py")
+* [Run CircleCapture.py and CircleDirector.exe](#run-circlecapturepy-and-circledirectorexe "Run CircleCapture.py and CircleDirector.exe")
+* [Install python for CircleCapture.py and CircleCapture.exe](#install-python-for-circlecapturepy-and-circlecaptureexe "Install python for CircleCapture.py and CircleCapture.exe")
+* [Make CircleCapture.exe and CircleDirector.exe](#make-circlecaptureexe-and-circledirectorexe "Make CircleCapture.exe and CircleDirector.exe")
 
 ## CircleCapture.py
-[Top](#go-big "Top")<br>
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 **CircleCapture.py** does the following:
 - Preview image automatically scaled to fit screen with full-resolution coordinate system, and a help screen to the side
 - It displays in the preview a controllable inscribed circle/square as if on a round display ornament.
@@ -50,7 +56,7 @@ Here are images of **CircleCapture.py** in action<br>
 | **2** Allows output image selecting and saving | <img src="https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/resources/images/circle_capture_robots.jpg" width="400" alt="Circle Selector window"> |
 
 ## Run CircleCapture.py and CircleDirector.exe
-[Top](#go-big "Top")<br>
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 If you know someone who has compiled **CircleCapture** and **CircleDirector** into stand-alone executables, you can just ask for those two files (*.exe for Windows versions) and place them in a directory of your choosing.
 - This is the easiest approach if you do not normally use python.
 
@@ -70,7 +76,7 @@ To process an entire directory of image files, double-click **CircleDirector.exe
   - Otherwise, you will get a directory dialog to select the directory containing your images.
 
 ## Install python for CircleCapture.py and CircleCapture.exe
-[Top](#go-big "Top")<br>
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 In order to run or compile **CircleCapture.py** or **CircleDirector.py**, you must install **python** and also there are some non-standard libraries to install.
 
 There are many ways to install python on your PC. I used Conda/Anaconda. Otherwise use your installer of choice.
@@ -93,7 +99,7 @@ python CircleCapture.py <<<optional path to image filename>>>
 The next section gives a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe
 
 ## Make CircleCapture.exe and CircleDirector.exe
-[Top](#go-big "Top")<br>
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 This is optional, you can run CircleCapture from the python command line shown above. 
 
 However, making a *.exe produces a file that can be double-clicked to run. Also, it allows using CircleDirector to step CircleCapture through an entire directory.
