@@ -12,6 +12,8 @@ Following are more complete descriptions of these utilities and how to prepare f
 * [CircleCapture.py](#circlecapturepy "CircleCapture.py")
 * [Run CircleCapture.py and CircleDirector.exe](#run-circlecapturepy-and-circledirectorexe "Run CircleCapture.py and CircleDirector.exe")
 * [Install python for CircleCapture.py and CircleCapture.exe](#install-python-for-circlecapturepy-and-circlecaptureexe "Install python for CircleCapture.py and CircleCapture.exe")
+  * [Install Python Base](#install-python-base "Install Python Base")
+  * [Install Non-Standard Python Libraries](#install-non\-standard-python-libraries "Install Non-Standard Python Libraries")
 * [Make CircleCapture.exe and CircleDirector.exe](#make-circlecaptureexe-and-circledirectorexe "Make CircleCapture.exe and CircleDirector.exe")
 
 ## CircleCapture.py
