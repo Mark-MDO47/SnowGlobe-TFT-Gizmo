@@ -18,8 +18,10 @@ from pathlib import Path
 
 from PIL import Image, ImageTk
 
-NO_HEIF = False
-if not NO_HEIF:
+# set INCLUDE_HEIF False to not process iPhone *.heic/*.heif images and not need special libraries and other bothersome stuff
+INCLUDE_HEIF = False
+
+if INCLUDE_HEIF:
     from pillow_heif import register_heif_opener
     register_heif_opener()
 
@@ -44,7 +46,7 @@ if not NO_HEIF:
 # | -                | Radius -1 px            |
 # | Shift+-          | Radius -10 px           |
 # | M or m           | Center circle of max size |
-# | Ctrl+S           | Save PNG + BIN + TXT    |
+# | Ctrl+S           | Save PNG + BIN + TXT and exit |
 
 # LIBRARIES USED
 # --------------
@@ -220,7 +222,12 @@ OUTPUT_BIN_SUFFIX = "_circle.bin"
 #
 DIR_HISTORY_FNAME = ".circle_capture.rc"
 
-IMAGE_EXTENSIONS = ("*.heic *.heif *.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff")
+
+if INCLUDE_HEIF:
+    IMAGE_EXTENSIONS = ("*.heic *.heif *.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff")
+else:
+    IMAGE_EXTENSIONS = ("*.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff")
+
 IMAGE_EXT_CHECK = IMAGE_EXTENSIONS.replace("*", "").split(" ")
 
 def select_image_file(dir_history_fname):
@@ -246,16 +253,19 @@ def select_image_file(dir_history_fname):
         except:
             fptr = None # cannot open file
 
+    my_filetypes = [
+        ("Image files", IMAGE_EXTENSIONS),
+        ("JPEG/PNG files", "*.jpg *.jpeg *.png")]
+    if INCLUDE_HEIF:
+        my_filetypes.append(("HEIC/HEIF files", "*.heic *.heif"))
+    my_filetypes.append(("All files", "*.*"))
+
     file_path = None
     file_path = filedialog.askopenfilename(
         initialdir=start_dir,
         title="Select an Image",
-        filetypes=[
-            ("Image files", IMAGE_EXTENSIONS),
-            ("HEIC/HEIF files", "*.heic *.heif"),
-            ("JPEG/PNG files", "*.jpg *.jpeg *.png"),
-            ("All files", "*.*"),
-        ])
+        filetypes=my_filetypes
+    )
 
     # askopenfilename returns an empty string "" if the user clicks Cancel
     if (not file_path) or (not os.path.isfile(file_path)):
@@ -484,7 +494,6 @@ class CircleSelector:
         print("   ", bin_file)
         print()
 
-
 class App:
 
     def __init__(self, root, image_path):
@@ -527,6 +536,7 @@ class App:
             img_h * self.scale
         )
 
+        print("Resize params orig(w,h)=%d,%d resize(w,h)=%d,%d" % (img_w, img_h, self.display_w, self.display_h))
         self.display_image = (
             self.original_image.resize(
                 (
@@ -963,15 +973,19 @@ class App:
 
         self.selector.save_square()
 
+        # Exits mainloop and destroys all widgets
+        self.root.destroy()
+
+
 
 def main(image_path, no_intro):
 
-    if not no_intro:
-        messagebox.showinfo(title="Intro", message="CircleCapture from https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo\n\nLicense information in this directory under LICENSE and THIRD-PARTY-NOTICES.txt")
-
     root = tk.Tk()
     root.title(WINDOW_TITLE)
-    root.withdraw() # hide the main window
+    # root.withdraw() # hide the main window
+
+    if not no_intro:
+        messagebox.showinfo(title="Intro", message="CircleCapture from https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo\n\nLicense information in this directory under LICENSE and THIRD-PARTY-NOTICES.txt")
 
 
     need_image_file = True
@@ -994,16 +1008,24 @@ def main(image_path, no_intro):
 
 
     if (not need_image_file):
+        print("image_path for App: |%s|" % image_path)
         App(root,image_path)
 
         root.mainloop()
 
-    root.destroy()
+    try:
+        test = root.winfo_exists()
+        if test:
+            root.destroy()
+    except:
+        pass
+
 
 if __name__ == "__main__":
 
     argv_0 = sys.argv[0]
-    print("sys.argv[0] = |%s|" % sys.argv[0])
+    for idx in range(len(sys.argv)):
+        print("sys.argv[%d] = |%s|" % (idx, sys.argv[idx]))
 
     my_parser = argparse.ArgumentParser(prog='CircleCapture',
         formatter_class=argparse.RawTextHelpFormatter,
