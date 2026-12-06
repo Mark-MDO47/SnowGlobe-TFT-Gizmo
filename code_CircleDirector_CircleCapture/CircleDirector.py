@@ -6,6 +6,7 @@ https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo
 
 import os
 import sys
+import copy
 import subprocess
 import argparse
 
@@ -39,7 +40,6 @@ def main(argv_0):
 
     # subprocess.CREATE_NO_WINDOW is Windows only; causes exception for Linux/Mac
     cflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
-
 
 
     # calculate my_filetypes and my_title for the file dialog box
@@ -112,7 +112,7 @@ def main(argv_0):
     a_split = os.path.split(circ_capt_exe)
     xbase_path = a_split[0]
 
-    # Our run string either starts with python or it doesn't
+    # Our run string either starts with python or it doesn't (NOTE - it doesn't, I gave up)
     #   we use a list to avoid issues with blank spaces in paths
     tmp_string_list = []
     if -1 != a_split[1].lower().find(".py"):
@@ -120,9 +120,14 @@ def main(argv_0):
     tmp_string_list.append(circ_capt_exe)
 
     # step through the image files one at a time
+    my_flags_list = [] # the first time through we display the info/license screen
     for name in list_images:
         full_name_list = [os.path.join(circle_images_dir,name)]
-        run_string_list = tmp_string_list + full_name_list
+        run_string_list = copy.deepcopy(tmp_string_list)
+        if 0 != len(my_flags_list):
+            run_string_list += my_flags_list
+        run_string_list += full_name_list
+        my_flags_list = ["--no_intro"] # all but first time don't display
         result = subprocess.run(run_string_list, creationflags=cflags,
                     capture_output=True, cwd=xbase_path)
         text = result.stdout.decode("utf-8", errors="replace")

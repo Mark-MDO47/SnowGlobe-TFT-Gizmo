@@ -19,8 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageTk
 
 # set INCLUDE_HEIF False to not process iPhone *.heic/*.heif images and not need special libraries and other bothersome stuff
-INCLUDE_HEIF = False
-
+INCLUDE_HEIF = True
 if INCLUDE_HEIF:
     from pillow_heif import register_heif_opener
     register_heif_opener()
@@ -1023,9 +1022,8 @@ def main(image_path, no_intro):
 
 if __name__ == "__main__":
 
-    argv_0 = sys.argv[0]
-    for idx in range(len(sys.argv)):
-        print("sys.argv[%d] = |%s|" % (idx, sys.argv[idx]))
+    # for idx in range(len(sys.argv)):
+    #     print("sys.argv[%d] = |%s|" % (idx, sys.argv[idx]))
 
     my_parser = argparse.ArgumentParser(prog='CircleCapture',
         formatter_class=argparse.RawTextHelpFormatter,
