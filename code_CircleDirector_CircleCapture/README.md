@@ -98,10 +98,10 @@ If your "pip install" or "conda install" command gets an error, again consult **
 Then you can just run CircleCapture.py python. You can run it either with the path to the image file on the command line or just CircleCapture.py itself. If no image file is given, it will open a file dialog for you to choose an image file.
 
 ```
-python CircleCapture.py **optional path to image filename**
+python CircleCapture.py <optional path to image filename>
 ```
 
-The next section gives a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe
+Note that some python installations may require you to type python3 or some such. If so, please consult **one or more advisors**.
 
 ## Make CircleCapture.exe and CircleDirector.exe
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
@@ -109,9 +109,15 @@ This is optional, you can run CircleCapture from the python command line shown a
 
 However, making a *.exe produces a file that can be double-clicked to run. Also, it allows using CircleDirector to step CircleCapture through an entire directory.
 
-There are several freeware methods to create a standalone *.exe from a python script. I used **Nuitka**.
+Here are a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe and CircleDirector.py into CircleDirector.exe.
+- Note that all of my experience in this area is using **Nuitka** to produce Windows executables.
+- If you are using a different tool or running a different operating system, please consult **one or more advisors**.
 
-If you are creating executables for these tools, take a look at this license file which should be included with the compressed executable when it is given to anyone. I don't think it is difficult to comply with. As explained to me by Gemini 4 Hydrogen, all the libraries included are compatible with the MIT license as long as we compile with **Niutka** using  --mode=standalone and include the THIRD-PARTY-NOTICES.txt with the distributed tools. See TLDR below for more details.
+There are several freeware methods to create a standalone *.exe from a python script. As mentioned above used **Nuitka** and made Windows executables.
+
+When creating executables for these tools, take a look at this license file which should be included with the compressed executable when it is given to anyone. I don't think it is difficult to comply with, at least in my case.
+
+As explained to me by Gemini 4 Hydrogen, all the libraries included are compatible with the MIT license used in this repository if we compile with **Niutka** using --mode=standalone and include the THIRD-PARTY-NOTICES.txt with the distributed tools. See TLDR below for more details.
 - https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/THIRD-PARTY-NOTICES.txt
 
 **TLDR** Need to include the libheif license/copyright text with your distribution and keep libheif dynamically linked (which Nuitka does automatically by placing the .dll / .so / .dylib files inside your standalone distribution folder). Note: Avoid Nuitka's --onefile mode if you want strict textbook LGPL compliance, as --standalone keeps the shared libraries separate and replaceable by the user.
