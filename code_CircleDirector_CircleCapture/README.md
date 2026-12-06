@@ -10,11 +10,14 @@ Following are more complete descriptions of these utilities and how to prepare f
 **Table Of Contents**
 * [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")
 * [CircleCapture.py](#circlecapturepy "CircleCapture.py")
-* [Run CircleCapture.py and CircleDirector.exe](#run-circlecapturepy-and-circledirectorexe "Run CircleCapture.py and CircleDirector.exe")
+* [Run CircleCapture.py and do not run CircleDirector.py](#run-circlecapturepy-and-do-not-run-circledirectorpy "Run CircleCapture.py and do not run CircleDirector.py")
 * [Install python for CircleCapture.py and CircleCapture.exe](#install-python-for-circlecapturepy-and-circlecaptureexe "Install python for CircleCapture.py and CircleCapture.exe")
   * [Install Python Base](#install-python-base "Install Python Base")
   * [Install Non-Standard Python Libraries](#install-non\-standard-python-libraries "Install Non-Standard Python Libraries")
 * [Make CircleCapture.exe and CircleDirector.exe](#make-circlecaptureexe-and-circledirectorexe "Make CircleCapture.exe and CircleDirector.exe")
+  * [Making the .exe Files](#making-the-exe-files "Making the .exe Files")
+  * [Packaging the .exe Files - Nuitka](#packaging-the-exe-files-\--nuitka "Packaging the .exe Files - Nuitka")
+* [Run CircleDirector.exe and CircleCapture.exe](#run-circledirectorexe-and-circlecaptureexe "Run CircleDirector.exe and CircleCapture.exe")
 
 ## CircleCapture.py
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
