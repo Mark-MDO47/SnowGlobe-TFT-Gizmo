@@ -6,16 +6,22 @@ https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo
 """
 
 import os
-import sys
+import sys        # leave so can use Nuitka to put in same directory
+import subprocess # leave so can use Nuitka to put in same directory
+import argparse
+
 import tkinter as tk
 from tkinter import ttk
 from tkinter import filedialog
+from tkinter import messagebox
 from pathlib import Path
 
 from PIL import Image, ImageTk
-from pillow_heif import register_heif_opener
 
-register_heif_opener()
+NO_HEIF = False
+if not NO_HEIF:
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
 
 # https://github.com/Mark-MDO47 and ChatGPT using GPT 5.5 2026-06-16
 # https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md
@@ -209,6 +215,13 @@ OUTPUT_IMAGE_SUFFIX = "_circle.png"
 OUTPUT_TEXT_SUFFIX = "_circle.txt"
 OUTPUT_BIN_SUFFIX = "_circle.bin"
 
+#
+# saved directory history filename
+#
+DIR_HISTORY_FNAME = ".circle_capture.rc"
+
+IMAGE_EXTENSIONS = ("*.heic *.heif *.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff")
+IMAGE_EXT_CHECK = IMAGE_EXTENSIONS.replace("*", "").split(" ")
 
 def select_image_file(dir_history_fname):
     # try to find saved directory file
@@ -238,7 +251,7 @@ def select_image_file(dir_history_fname):
         initialdir=start_dir,
         title="Select an Image",
         filetypes=[
-            ("Image files", "*.heic *.heif *.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff"),
+            ("Image files", IMAGE_EXTENSIONS),
             ("HEIC/HEIF files", "*.heic *.heif"),
             ("JPEG/PNG files", "*.jpg *.jpeg *.png"),
             ("All files", "*.*"),
@@ -951,36 +964,65 @@ class App:
         self.selector.save_square()
 
 
-def usage():
-    print()
-    print("Usage:")
-    print("    python CircleCapture.py\n       - will open file dialog")
-    print("    python CircleCapture.py imagefile")
-    print()
+def main(image_path, no_intro):
 
-def main():
-
-    image_path = None # to force scope
-
-    if len(sys.argv) != 2:
-        image_path = select_image_file(".circle_capture.rc")
-        if None == image_path:
-            usage()
-            return
-    elif "-" == sys.argv[1][0]:
-            usage()
-            return
-    else:
-        image_path = sys.argv[1]
+    if not no_intro:
+        messagebox.showinfo(title="Intro", message="CircleCapture from https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo\n\nLicense information in this directory under LICENSE and THIRD-PARTY-NOTICES.txt")
 
     root = tk.Tk()
-
     root.title(WINDOW_TITLE)
+    root.withdraw() # hide the main window
 
-    App(root,image_path)
 
-    root.mainloop()
+    need_image_file = True
+    while need_image_file:
+        need_image_file = False
+        if not os.path.isfile(image_path):
+            need_image_file = True
+        if not need_image_file and (not os.path.splitext(image_path)[1].lower() in IMAGE_EXT_CHECK):
+            need_image_file = True
+        if need_image_file:
+            image_path = select_image_file(DIR_HISTORY_FNAME)
+        if image_path and (os.path.splitext(image_path)[1].lower() in IMAGE_EXT_CHECK):
+            need_image_file = False
+            break
+        else:
+            need_image_file = True
+            keep_trying = messagebox.askretrycancel("Keep trying?", "Valid image file not selected. Keep trying?")
+            if not keep_trying:
+                break
 
+
+    if (not need_image_file):
+        App(root,image_path)
+
+        root.mainloop()
+
+    root.destroy()
 
 if __name__ == "__main__":
-    main()
+
+    argv_0 = sys.argv[0]
+    print("sys.argv[0] = |%s|" % sys.argv[0])
+
+    my_parser = argparse.ArgumentParser(prog='CircleCapture',
+        formatter_class=argparse.RawTextHelpFormatter,
+        description="capture a square/circle portion of one image into a *.bin file for display on the 2.1 or 2.8 inch round display",
+        usage='%(prog)s {--no_intro} {filename.ext}',
+        epilog="""Example:
+python CircleCapture.py
+  - will open file dialog to choose image file
+python CircleCapture.py filename.ext
+    will process image file without file dialog
+python CircleCapture.py --no_intro filename.ext
+....runs without introduction and pointer to license information
+
+""")
+    my_parser.add_argument("fname",nargs="?", default="NOT_SPECIFIED", help="Optional image filename")
+    my_parser.add_argument('-no', '--no_intro',action='store_true', help='Do not show introduction and pointer to license information')
+    args = my_parser.parse_args()
+
+    image_path = "" if ("NOT_SPECIFIED" == args.fname) else args.fname
+    print("args.fname=%s image_path=%s" % (args.fname, image_path))
+
+    main(image_path, args.no_intro)
