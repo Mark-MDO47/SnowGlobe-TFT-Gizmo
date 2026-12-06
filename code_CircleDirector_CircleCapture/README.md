@@ -121,6 +121,8 @@ This is optional, you can run CircleCapture from the python command line shown a
 
 However, making a *.exe produces a file that can be double-clicked to run. Also, it allows using **CircleDirector** to step **CircleCapture** through an entire directory.
 
+### Making the .exe Files
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
 Here are a few hints on turning CircleCapture.py into a stand-alone CircleCapture.exe and CircleDirector.py into CircleDirector.exe. There are several freeware methods to create a standalone *.exe from a python script. I used **Nuitka** and made Windows executables.
 - Note that **all** of my experience in this area is using **Nuitka** to produce Windows executables.
 - If you are using a different tool or running a different operating system, please consult **one or more advisors**.
@@ -141,6 +143,25 @@ Here is how I used **Nuitka** to create a standalone *.exe from a python script.
 - Finally you can create the standalone *.exe
   - python -m nuitka --mode=standalone --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleCapture.py
   - python -m nuitka --mode=standalone --enable-plugin=tk-inter --windows-console-mode=disable --assume-yes-for-downloads CircleDirector.py
+
+### Packaging the .exe Files - Nuitka
+[Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
+This describes packaging Nuitka-generated files for the Windows environment.
+
+After making the *.exe files, you will have the following sub-directories
+- CircleCapture.build
+- CircleCapture.dist
+- CircleDirector.build
+- CircleDirector.dist
+
+The *.build directories are temporary for use in generating the *.dist directories.
+- these can be discarded or ignored
+
+The *.dist directories are the distribution directories.
+- The *.py files were designed to have CircleCapture.py use **import** for each library used by CircleDirector.py.
+- This means that the CircleCapture.build sub-directory can be used for both CircleCapture.exe and CircleDirector.exe
+
+So I copied CircleDirector.exe into CircleCapture.build
 
 ## Run CircleDirector.exe and CircleCapture.exe
 [Top](#tools-\--circlecapturepy-and-circledirectorpy "Top")<br>
