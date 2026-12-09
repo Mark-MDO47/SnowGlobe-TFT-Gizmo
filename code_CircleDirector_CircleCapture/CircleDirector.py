@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 CircleDirector.py - step CircleCapture.exe through a directory of images
 https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo
@@ -23,8 +22,23 @@ CIRC_IMAGES_DIR = "circle_images"
 #
 def main(argv_0):
     # take a first guess at where things are
+    #    if argv_0 ends with .py then the path is probably join(CWD,argv_0) without the named .py
+    #    if the argv_0 ends with .exe then the path is probably just argv_0 without the named .exe
     cwd_dir = Path(os.getcwd())
-    circle_images_dir =os.path.join(cwd_dir,CIRC_IMAGES_DIR)
+
+    # first we will get the path to our .py or .exe
+    argv_0_dir, argv_0_fname = os.path.split(argv_0)
+    if -1 != argv_0_fname.lower().find(".py"):
+        exe_dir = os.path.join(cwd_dir,argv_0_dir)
+    elif -1 != argv_0_fname.lower().find(".exe"):
+        exe_dir = argv_0_dir
+    else: # not sure about this, let's take a guess
+        exe_dir = os.path.join(cwd_dir,CIRC_IMAGES_DIR)
+    # now look for ourselves in that directory as a check
+    if not os.path.isfile(os.path.join(exe_dir,argv_0_fname)):
+        exe_dir = cwd_dir # best I can think of
+
+    # look for CircleCapture in that same directory
     for fname in CIRC_CAPT_EXECUTABLES.split(" "):
         circ_capt_exe = os.path.join(cwd_dir,fname)
         if os.path.isfile(circ_capt_exe):
@@ -41,7 +55,6 @@ def main(argv_0):
     # subprocess.CREATE_NO_WINDOW is Windows only; causes exception for Linux/Mac
     cflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
 
-
     # calculate my_filetypes and my_title for the file dialog box
     my_filetypes = []
     my_title = ""
@@ -52,7 +65,7 @@ def main(argv_0):
     my_filetypes.append(("All files", "*.*"))
 
     # loop until we find (CircleCapture.exe or CircleCapture.py) or user chooses to not keep_trying
-    ret_file_name = ""
+    ret_file_name = CIRC_CAPT_EXE_CHECK[0]
     while keep_trying and ((not os.path.isfile(circ_capt_exe)) or (ret_file_name not in CIRC_CAPT_EXE_CHECK)):
         circ_capt_exe = filedialog.askopenfilename(initialdir=cwd_dir,
                 title="Select %s" % my_title,
@@ -84,6 +97,7 @@ def main(argv_0):
 
 
     # loop until we find a directory with images or user chooses to not keep_trying
+    circle_images_dir = os.path.join(exe_dir,CIRC_IMAGES_DIR)
     while keep_trying and (0 == len(list_images)):
         if not os.path.isdir(circle_images_dir):
             circle_images_dir = filedialog.askdirectory(initialdir=cwd_dir,
@@ -143,6 +157,7 @@ def main(argv_0):
 # python CircleDirector.py -h to see what the calling sequence is
 #
 if __name__ == "__main__":
+    # messagebox.showinfo(title="CWD Info", message="%s\n%s" % (sys.argv[0], os.getcwd()))
 
     my_parser = argparse.ArgumentParser(prog='CircleDirector',
         formatter_class=argparse.RawTextHelpFormatter,
