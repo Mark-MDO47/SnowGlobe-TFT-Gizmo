@@ -8,11 +8,11 @@ This **README.md** file concentrates on this TFT Gizmo effort. The TFT-Gizmo has
 
 Also - **GO BIG** 2.1 inch<br>
 I had previously done some experiments with a round 2.1" 480x480 display and an ESP32-S3 based board. I didn't have any memory problems with displaying successive images. I decided to make a Snow Globe from this. I did a more bare-metal approach and didn't have any memory issues - it can run for 20 hours switching backgrounds every 20 seconds and not have memory issues requiring a reboot.
-- https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md
+- https://github.com/Mark-MDO47/SnowGlobe-QualiaESP32
 
 And now - **GO BIGGER** 2.8 inch<br>
 Adafruit has a 2.8" 480x480 display that I am going to try. This uses a different controller chip than the 2.1 so requires some customization. See the same file as **GO BIG**
-- https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md
+- https://github.com/Mark-MDO47/SnowGlobe-QualiaESP32
 
 Back to **Circuit Playground TFT Gizmo**<br>
 Here are my extension ideas:
@@ -201,8 +201,8 @@ Quick Reference Guide - Adafruit Circuit Playground Bluefruit (from Carnegie Mel
 [Top](#snowglobe-tft\-gizmo "Top")<br>
 I had previously done some experiments with a round 2.1" display and an ESP32-S3 based board. I didn't have any memory problems with displaying successive images. I decided to make a Snow Globe from this. Also Adafruit has a 2.8" 480x480 display that I am going to try.
 
-The round 2.1" display version was a big hit! It also doesn't have the memory problems that my TFT Gizmo version has.
+The round 2.1" display version was a big hit! It also doesn't have the memory problems that my TFT Gizmo version has. The round 2.8" display a
 
 See here for the story:
-- https://github.com/Mark-MDO47/SnowGlobe-TFT-Gizmo/blob/master/GO_BIG.md
+- https://github.com/Mark-MDO47/SnowGlobe-QualiaESP32
 
