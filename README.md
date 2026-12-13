@@ -6,13 +6,12 @@ My build of the Circuit Playground TFT Gizmo Snow Globe by Carter Nelson
 Display is **TFT Gizmo** 1.54 inch<br>
 This **README.md** file concentrates on this TFT Gizmo effort. The TFT-Gizmo has a 1.54" 240x240 IPS display. The larger round displays (2.1 and 2.8 at this time) with a Qualia interface are covered in **GO-BIG.md**  - see below.
 
-Also - **GO BIG** 2.1 inch<br>
-I had previously done some experiments with a round 2.1" 480x480 display and an ESP32-S3 based board. I didn't have any memory problems with displaying successive images. I decided to make a Snow Globe from this. I did a more bare-metal approach and didn't have any memory issues - it can run for 20 hours switching backgrounds every 20 seconds and not have memory issues requiring a reboot.
+Also - **GO BIG** 2.1 inch and **GO BIGGER** 2.8 inch<br>
+I had previously done some experiments with a round 2.1" 480x480 display and an ESP32-S3 based board. I didn't have any memory problems with displaying successive images. I decided to make a Snow Globe from this. I did a more bare-metal approach and didn't have any memory issues - it can run for 20 hours switching backgrounds every 20 seconds and not have memory issues requiring a reboot.<br>
+Adafruit has a 2.8" 480x480 display that Also works. This uses a different controller chip than the 2.1 so requires some customization.<br>
 - https://github.com/Mark-MDO47/SnowGlobe-QualiaESP32
 
-And now - **GO BIGGER** 2.8 inch<br>
-Adafruit has a 2.8" 480x480 display that I am going to try. This uses a different controller chip than the 2.1 so requires some customization. See the same file as **GO BIG**
-- https://github.com/Mark-MDO47/SnowGlobe-QualiaESP32
+Note that there are some display comparison images in this repository and its documentation. The TFT Gizmo is the smaller display, 1.54" 240x240 IPS.
 
 Back to **Circuit Playground TFT Gizmo**<br>
 Here are my extension ideas:
@@ -55,7 +54,6 @@ Here is the Snow Globe in the tree<br>
     * [Learn the basics of Circuit Playground Bluefruit](#learn-the-basics-of-circuit-playground-bluefruit "Learn the basics of Circuit Playground Bluefruit")
     * [The Big Kahuna - the API registry.](#the-big-kahuna-\--the-api-registry "The Big Kahuna - the API registry.")
   * [Non-Official but Useful](#non\-official-but-useful "Non-Official but Useful")
-* [Go Big 2.1 inch or Go Bigger 2.8 inch Round Display](#go-big-21-inch-or-go-bigger-28-inch-round-display "Go Big 2.1 inch or Go Bigger 2.8 inch Round Display")
 
 ## Version-Dependent Snow Globe Behavior
 [Top](#snowglobe-tft\-gizmo "Top")<br>
@@ -77,6 +75,12 @@ As of V2.8 (adds 2.8 inch round display; controller TL028WVC01-B1621A)
   - If 5 seconds pass - load next image and restart snowfall
 
 NOTE: popular request is to make time 5 seconds between backgrounds. You may find variation between the times at various versions.
+
+**LATER**
+This repository is trimmed down to just include the TFT-GIZMO display.
+
+There is a new repository for the 2.1 inch and 2.8 inch Qualia desplays
+- https://github.com/Mark-MDO47/SnowGlobe-QualiaESP32
 
 ## Preparation of the TFT Gizmo Electronics
 [Top](#snowglobe-tft\-gizmo "Top")<br>
@@ -196,13 +200,3 @@ It is for all Circuit Playground and includes a section on the Bluefruit model.
 ### Non-Official but Useful
 Quick Reference Guide - Adafruit Circuit Playground Bluefruit (from Carnegie Mellon University)
 - https://courses.ideate.cmu.edu/16-376/s2022/ref/text/code/cpb-quickref.html
-
-## Go Big 2.1 inch or Go Bigger 2.8 inch Round Display
-[Top](#snowglobe-tft\-gizmo "Top")<br>
-I had previously done some experiments with a round 2.1" display and an ESP32-S3 based board. I didn't have any memory problems with displaying successive images. I decided to make a Snow Globe from this. Also Adafruit has a 2.8" 480x480 display that I am going to try.
-
-The round 2.1" display version was a big hit! It also doesn't have the memory problems that my TFT Gizmo version has. The round 2.8" display a
-
-See here for the story:
-- https://github.com/Mark-MDO47/SnowGlobe-QualiaESP32
-
